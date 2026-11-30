@@ -5,39 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Travel Journal 2026 🌿</title>
     
-    <!-- PWA & 圖示設定 -->
     <link class="rounded-full" rel="icon" type="image/jpeg" href="IMG_2476.jpg">
     <link rel="apple-touch-icon" sizes="192x192" href="IMG_2476.jpg">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="theme-color" content="#F6F4EB">
 
-    <!-- 外部套件：Tailwind CSS、FontAwesome、Google Fonts、PapaParse -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
     
     <script>
-        // Tailwind 自訂吉卜力森林系色票與陰影
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        'page-bg': '#F6F4EB',         /* 畫紙米白 */
-                        'nav-bg': '#FFFDF7',          /* 暖白木紋感 */
-                        'nav-border': '#D4CEBD',      /* 鉛筆素描邊框 */
+                        'page-bg': '#F6F4EB',       /* 畫紙米白 */
+                        'nav-bg': '#FFFDF7',        /* 暖白木紋感 */
+                        'nav-border': '#D4CEBD',    /* 鉛筆素描邊框 */
                         'nav-text-active': '#3A5A40', /* 深森林綠 */
                         'nav-text-inactive': '#A39E8E',
-                        'sage-main': '#78A57E',       /* 龍貓森林綠 */
-                        'sage-dark': '#4A7C59',       /* 苔蘚深綠 */
-                        'sage-light': '#DCE8D8',      /* 嫩葉淺綠 */
-                        'sage-pale': '#EDF2EA',       /* 晨霧淡綠 */
-                        'text-main': '#3B362E',       /* 炭筆深棕 */
-                        'text-sub': '#7D7567',        /* 樹皮暖灰 */
-                        'func-yellow': '#E8B954',     /* 向日葵暖黃 */
-                        'func-red': '#D97862',        /* 紅磚屋瓦紅 */
-                        'func-blue': '#6FA3C7',       /* 宮崎駿天空藍 */
+                        'sage-main': '#78A57E',     /* 龍貓森林綠 */
+                        'sage-dark': '#4A7C59',     /* 苔蘚深綠 */
+                        'sage-light': '#DCE8D8',    /* 嫩葉淺綠 */
+                        'sage-pale': '#EDF2EA',     /* 晨霧淡綠 */
+                        'text-main': '#3B362E',     /* 炭筆深棕 */
+                        'text-sub': '#7D7567',      /* 樹皮暖灰 */
+                        'func-yellow': '#E8B954',   /* 向日葵暖黃 */
+                        'func-red': '#D97862',      /* 紅磚屋瓦紅 */
+                        'func-blue': '#6FA3C7',     /* 宮崎駿天空藍 */
                         'card-warm': '#FFFDF7',
                         'card-border': '#D4CEBD',
                         'ac-blue': '#6FA3C7',
@@ -55,9 +52,9 @@
         }
     </script>
     <style>
-        /* 全域水彩畫紙背景與字體 */
         body { 
             background-color: #F6F4EB; 
+            /* 水彩畫紙微點紋理 + 柔和天空與草地漸層光暈 */
             background-image: 
                 radial-gradient(circle at 15% 10%, rgba(111, 163, 199, 0.14) 0%, transparent 45%),
                 radial-gradient(circle at 85% 85%, rgba(120, 165, 126, 0.16) 0%, transparent 50%),
@@ -72,11 +69,13 @@
         }
         
         .safe-top-padding { padding-top: max(5rem, env(safe-area-inset-top)); }
+        /* 修正 iOS 加入主畫面全螢幕開啟時，避免狀態列遮擋標題列 */
+        .header-safe-top { padding-top: max(3.5rem, calc(env(safe-area-inset-top, 48px) + 1.15rem)); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
-        .fade-in { animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         
-        /* 輸入框與下拉選單手繪風格 */
+        /* UI Components - 手繪水彩卡片與輸入框 */
         .ac-input, .ac-textarea, .ac-select { 
             width: 100% !important; 
             background-color: #FFFDF7; 
@@ -127,7 +126,7 @@
             box-sizing: border-box; 
         }
         
-        /* 樹葉造型天數標籤 */
+        /* Nav & Tabs - 樹葉標籤風格 */
         .day-tabs-container { display: flex; gap: 8px; padding: 8px 12px; width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; align-items: center; }
         .day-tabs-container::-webkit-scrollbar { display: none; }
         .day-pill { 
@@ -150,11 +149,9 @@
         }
         .day-pill-add:active { transform: scale(0.95); }
         
-        /* 行程展開明細動畫 */
         .plan-detail { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; background: #F9F7F0; }
         .plan-detail.expanded { max-height: 2000px; transition: max-height 0.6s ease-in; border-top: 2px dashed #D4CEBD; position: relative; z-index: 10; }
         
-        /* 記帳頁籤分段切換器 */
         .segment-control { position: relative; display: flex; background-color: #EDF2EA; border-radius: 999px; padding: 4px; cursor: pointer; border: 2px solid #D4CEBD; width: 220px; margin: 0 auto; height: 52px; user-select: none; }
         .segment-glider { position: absolute; top: 4px; left: 4px; width: calc(50% - 4px); height: calc(100% - 8px); background-color: #FFFDF7; border-radius: 999px; box-shadow: 0 2px 8px rgba(74, 124, 89, 0.15); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 1; }
         .segment-item { flex: 1; text-align: center; z-index: 2; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #7D7567; transition: color 0.3s ease; position: relative; }
@@ -162,7 +159,6 @@
         .segment-control.mode-record .item-record { color: #3A5A40; }
         .segment-control.mode-details .item-details { color: #3A5A40; }
         
-        /* 計算機按鈕網格 */
         .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
         .calc-btn { 
             font-size: 1.25rem; font-weight: 700; border-radius: 1.5rem; transition: transform 0.2s; 
@@ -174,7 +170,7 @@
         .calc-eq { background-color: #4A7C59; color: #FFFDF7; border-color: #3A5A40; }
         .modal-overlay { background: rgba(59, 54, 46, 0.45); backdrop-filter: blur(4px); }
         
-        /* 底部導覽列 */
+        /* Nav */
         .nav-btn { 
             flex: 1; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 0.375rem; 
             height: 3rem; border-radius: 9999px; transition: all 0.2s; font-weight: 700; letter-spacing: 0.1em; color: #7D7567; 
@@ -186,7 +182,7 @@
         
         #app { min-height: 100vh; padding-bottom: 160px; }
         
-        /* 清單勾選框 */
+        /* Checkbox */
         .cb-container { display: block; position: relative; padding-left: 35px; margin-bottom: 12px; cursor: pointer; font-size: 16px; user-select: none; }
         .cb-container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; }
         .checkmark { position: absolute; top: 0; left: 0; height: 24px; width: 24px; background-color: #FFFDF7; border-radius: 8px; border: 2px solid #D4CEBD; }
@@ -198,7 +194,7 @@
         .item-text { transition: all 0.2s; color: #3B362E; }
         .cb-container input:checked ~ .item-text { text-decoration: line-through; color: #A39E8E; }
         
-        /* 按鈕樣式 */
+        /* Buttons */
         .btn-primary, .btn-secondary, .btn-accent { box-shadow: 2px 2px 0px rgba(59, 54, 46, 0.15); transition: all 0.2s; border-width: 2px; border-style: solid; }
         .btn-primary:active, .btn-secondary:active, .btn-accent:active { transform: scale(0.95); }
         .btn-primary { background-color: #4A7C59; color: #FFFDF7; border-color: #3A5A40; }
@@ -208,7 +204,7 @@
         .btn-accent { background-color: #E8B954; color: #4A3B1C; border-color: #D4A33E; }
         .btn-accent:hover { opacity: 0.92; }
         
-        /* 必買商品 2 欄網格排版 */
+        /* Grid Layout */
         .shop-grid { 
             display: grid; 
             grid-template-columns: repeat(2, 1fr); 
@@ -219,19 +215,13 @@
         }
         @media (min-width: 768px) { .shop-grid { grid-template-columns: repeat(3, 1fr); } }
         
-        /* 必買商品卡片：所有卡片大小與高度完全一致 */
+        /* Shop Card - 統一等高規格，點擊跳出詳情視窗 */
         .shop-card { 
             display: flex; flex-direction: column; width: 100%; height: 100%; transition: all 0.2s ease; position: relative;
             background-color: #FFFDF7; border: 2px solid #D4CEBD; border-radius: 20px; box-shadow: 3px 3px 0px #D4CEBD; overflow: hidden;
             cursor: pointer;
         }
-        .shop-card:hover {
-            border-color: #78A57E;
-            transform: translateY(-2px);
-        }
-        .shop-card:active {
-            transform: scale(0.98);
-        }
+        .shop-card:active { transform: scale(0.98); }
         
         .shop-card-img-container {
             width: 100%;
@@ -246,12 +236,10 @@
             flex-direction: column;
             justify-content: space-between;
             padding: 10px 12px 12px 12px;
-            height: 88px; /* 固定一致高度，確保每張卡片高度完全相同 */
+            height: 88px;
             overflow: hidden;
-            position: relative;
         }
 
-        /* 標題限制 1 行、描述限制 2 行 */
         .shop-title-clamp {
             display: -webkit-box;
             -webkit-line-clamp: 1;
@@ -270,7 +258,6 @@
             line-height: 1.35;
         }
 
-        /* 已購買狀態樣式 */
         .shop-card.purchased { 
             background-color: #F2EFE6;
         }
@@ -325,32 +312,28 @@
 <body class="font-cute">
 
     <script>
-        // Google Apps Script API 網址設定
+        // API URLs
         const ITINERARY_API_URL = 'https://script.google.com/macros/s/AKfycbzxqo9i1PjYYvv96O041LQWY6PsC3M4tIAVT93puATbWuYOAj9g_C8p2oBS2lEDuit3/exec'; 
         const WALLET_API_URL    = 'https://script.google.com/macros/s/AKfycbx4UGXPQcYj1llewcfCKw86EGRbUVr2GZlSDOg0VO6fsGiGoVn1NCzmbYKCpceLuvex/exec'; 
         const SHOP_API_URL      = 'https://script.google.com/macros/s/AKfycbyVRLtEQRo_3K9aVWk9KckZyquWM6X7Btd3HGAUiouXDIWn1D5N01zX9xSD9B-H1Y_l/exec'; 
 
-        // Google Sheets CSV 網址設定
+        // CSV URLs
         const CHECKLIST_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTUFJYS6U-wqQv6d9AI-V0iW7DNsREniGC5OhzV-RCpOSJaqicfaN5i4LuXgDhlJy8LF2FcCVNx3l79/pub?output=csv';
         const SHOP_CSV_URL      = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vREVSza-V5N2uH1DUq5EVG9XNlvLN_bgat8Z4kXXN-2Qu_gyXLeXnE1hVqVyBjHkdOO2snjvOSQk9wa/pub?output=csv';
     </script>
 
-    <!-- 頂部導覽列 -->
-    <div class="fixed top-0 left-0 right-0 z-50 bg-[#F6F4EB]/95 backdrop-blur-md px-4 pt-6 pb-2 border-b-2 border-[#D4CEBD]">
+    <!-- 頂部吉卜力森林微風導覽列 -->
+    <div class="fixed top-0 left-0 right-0 z-50 bg-[#F6F4EB]/95 backdrop-blur-md px-4 header-safe-top pb-2 border-b-2 border-[#D4CEBD]">
         <div class="flex justify-between items-center mb-1 px-1 pt-1">
             <h1 class="text-xl font-black text-text-main tracking-wide flex items-center gap-2">
                 <span class="text-2xl">🌿</span> TRAVEL JOURNAL 2026
             </h1>
             <div id="syncStatus" class="flex items-center gap-2 bg-[#FFFDF7] px-3 py-1.5 rounded-full border-2 border-[#D4CEBD] shadow-sm cursor-pointer hover:bg-sage-pale transition active:scale-95" onclick="window.loadAllData()">
-                <div id="syncDot" class="w-2 h-2 rounded-full bg-sage-main"></div>
-                <span id="syncText" class="text-xs font-bold text-text-sub">已就緒</span>
+                <div id="syncDot" class="w-2 h-2 rounded-full bg-gray-300"></div><span id="syncText" class="text-xs font-bold text-text-sub">讀取中</span>
             </div>
         </div>
         
-        <!-- 行程 / 明細天數頁籤 -->
         <div class="hidden" id="dayTabsContainer"></div>
-        
-        <!-- 記帳 / 明細切換器 -->
         <div class="hidden pb-1 mt-2" id="walletToggleWrapper">
             <div id="walletToggle" class="segment-control mode-record" onclick="window.toggleWalletMode()">
                 <div class="segment-glider"></div>
@@ -359,7 +342,6 @@
             </div>
         </div>
         
-        <!-- 必買地點與分類篩選列 -->
         <div class="hidden pb-2 mt-2 w-full max-w-sm mx-auto px-1" id="shopTabsContainer">
             <div class="grid grid-cols-2 gap-2">
                 <div class="select-wrapper">
@@ -374,15 +356,14 @@
         </div>
     </div>
 
-    <!-- 主內容區 -->
-    <main id="app" class="safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-40">
+    <main id="app" class="safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-52">
         <div class="text-center text-text-sub mt-10 py-10 border-2 border-dashed border-[#D4CEBD] rounded-3xl bg-[#FFFDF7]/60">
             <div class="animate-pulse">🌱 正在翻開手繪旅途手札...</div>
         </div>
     </main>
 
-    <!-- 提示訊息框 (替代 alert) -->
-    <div id="toastMsg" class="fixed top-28 left-1/2 -translate-x-1/2 z-[120] hidden bg-[#3A5A40] text-[#FFFDF7] text-xs font-bold px-4 py-2.5 rounded-full shadow-lg border border-sage-light transition-all"></div>
+    <!-- 提示訊息框 (取代原生 alert) -->
+    <div id="toastBox" class="fixed top-24 left-1/2 -translate-x-1/2 z-[120] hidden bg-[#3A5A40] text-[#FFFDF7] px-5 py-2.5 rounded-full text-sm font-bold shadow-floating border-2 border-[#DCE8D8] transition-all"></div>
 
     <!-- 新增天數 Modal -->
     <div id="addDayModal" class="fixed inset-0 modal-overlay z-[85] hidden flex items-center justify-center p-4 fade-in">
@@ -406,7 +387,13 @@
         </div>
     </div>
 
-    <!-- 刪除確認 Modal -->
+    <div id="syncModal" class="fixed inset-0 modal-overlay z-[90] hidden flex items-center justify-center p-4 fade-in">
+        <div class="ac-card p-6 w-auto bg-[#FFFDF7] flex flex-col items-center rounded-3xl">
+            <div class="animate-spin text-3xl mb-3 text-sage-dark"><i class="fa-solid fa-circle-notch"></i></div>
+            <div class="font-bold text-text-main">🍃 資料同步中...</div>
+        </div>
+    </div>
+
     <div id="deleteModal" class="fixed inset-0 modal-overlay z-[80] hidden flex items-center justify-center p-4 fade-in">
         <div class="ac-card p-6 w-full max-w-sm text-center bg-[#FFFDF7] rounded-[2.5rem]">
             <div class="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl text-func-red"><i class="fa-solid fa-trash-can"></i></div>
@@ -419,7 +406,6 @@
         </div>
     </div>
 
-    <!-- 公費入金 Modal -->
     <div id="depositModal" class="fixed inset-0 modal-overlay z-[80] hidden flex items-center justify-center p-4 fade-in">
         <div class="ac-card p-6 w-full max-w-sm bg-[#FFFDF7] rounded-[2.5rem]">
             <h3 class="text-xl font-bold text-text-main mb-4 text-center">💰 公費入金</h3>
@@ -443,7 +429,32 @@
         </div>
     </div>
 
-    <!-- 新增 / 編輯必買商品表單 Modal -->
+    <!-- 必買商品詳細檢視彈窗 -->
+    <div id="shopDetailModal" class="fixed inset-0 modal-overlay z-[95] hidden flex items-center justify-center p-4 fade-in" onclick="if(event.target === this) window.closeShopDetailModal()">
+        <div class="ac-card w-full max-w-sm bg-[#FFFDF7] rounded-[2.5rem] max-h-[85vh] overflow-y-auto no-scrollbar relative">
+            <button type="button" onclick="window.closeShopDetailModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#FFFDF7]/90 border-2 border-[#D4CEBD] text-text-main flex items-center justify-center shadow-sm z-20 active:scale-95 transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="shopDetailImage" class="w-full aspect-square bg-sage-pale relative overflow-hidden"></div>
+            <div class="p-6 space-y-3">
+                <div class="flex flex-wrap items-center gap-1.5" id="shopDetailBadges"></div>
+                <h3 id="shopDetailName" class="text-xl font-black text-text-main leading-snug"></h3>
+                <div id="shopDetailPrice" class="hidden text-sm font-black text-func-red bg-red-50 w-fit px-3 py-1 rounded-full border border-red-100"></div>
+                <div class="bg-sage-pale/70 p-3.5 rounded-2xl border-2 border-dashed border-[#D4CEBD]">
+                    <div class="text-[11px] font-bold text-sage-dark mb-1">📝 商品說明與備註</div>
+                    <p id="shopDetailDesc" class="text-sm text-text-main whitespace-pre-wrap leading-relaxed"></p>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 pt-2">
+                    <button type="button" id="shopDetailToggleBuyBtn" class="py-2.5 px-3 rounded-full text-sm font-bold transition active:scale-95"></button>
+                    <button type="button" id="shopDetailEditBtn" class="py-2.5 px-3 rounded-full text-sm font-bold btn-secondary active:scale-95">
+                        <i class="fa-solid fa-pen mr-1"></i>編輯商品
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 統一的新增 / 編輯商品表單 Modal -->
     <div id="shopFormModal" class="fixed inset-0 modal-overlay z-[100] hidden flex items-center justify-center p-4 fade-in">
         <div class="ac-card p-6 w-full max-w-sm bg-[#FFFDF7] rounded-[2.5rem] max-h-[90vh] overflow-y-auto no-scrollbar relative">
             <h3 id="shopModalTitle" class="text-xl font-bold text-text-main mb-4 text-center">🛍️ 新增必買商品</h3>
@@ -486,17 +497,6 @@
         </div>
     </div>
 
-    <!-- 點擊商品跳出的完整詳情 Modal -->
-    <div id="shopDetailModal" class="fixed inset-0 modal-overlay z-[95] hidden flex items-center justify-center p-4 fade-in" onclick="if(event.target === this) window.closeShopDetailModal()">
-        <div class="ac-card w-full max-w-sm bg-[#FFFDF7] rounded-[2.5rem] max-h-[88vh] overflow-y-auto no-scrollbar relative flex flex-col">
-            <button type="button" onclick="window.closeShopDetailModal()" class="absolute top-3 right-3 z-30 w-9 h-9 rounded-full bg-[#FFFDF7]/90 border-2 border-[#D4CEBD] text-text-main flex items-center justify-center shadow-sm hover:bg-sage-pale active:scale-95 transition">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div id="shopDetailContent"></div>
-        </div>
-    </div>
-
-    <!-- 計算機 Modal -->
     <div id="calcModal" class="fixed inset-0 bg-black/30 z-[60] hidden flex flex-col justify-end fade-in backdrop-blur-sm">
         <div class="bg-[#FFFDF7] rounded-t-[2.5rem] p-6 shadow-2xl safe-bottom border-t-2 border-[#D4CEBD]">
             <div class="flex justify-between items-center mb-6">
@@ -534,7 +534,6 @@
         </div>
     </div>
     
-    <!-- 底部導覽列 -->
     <nav class="fixed bottom-6 left-6 right-6 bottom-nav bg-nav-bg rounded-[32px] shadow-floating z-50 flex justify-between items-center px-6 border-2 border-nav-border">
         <button type="button" onclick="window.router('plan')" class="nav-btn active" data-target="plan">
             <i class="fa-solid fa-compass"></i>
@@ -571,7 +570,7 @@
             categories: ['餐飲', '購物', '門票', '交通', '住宿', '其他']
         };
 
-        // 應用程式狀態（預設開啟 'plan' 行程頁籤）
+        // State - 預設開啟行程頁籤 ('plan')
         let state = {
             activeTab: 'plan', activeDay: 0,
             walletMode: 'record', walletDay: 0, walletFilter: 'all', expenseCurrency: 'JPY',
@@ -581,18 +580,18 @@
             checklist: [], 
             checkedItems: JSON.parse(localStorage.getItem('checkedItems') || '{}'),
             shopProducts: [], shopPurchased: {},
-            viewingShopName: null,
             shopLocationFilter: 'All',
             shopCategoryFilter: 'All',
             shopHidePurchased: false,
-            editingShopOriginalName: null, 
+            editingShopOriginalName: null,
+            viewingShopItemName: null,
             personalDetailUser: null,
             personalDetailDateFilter: 'All',
             personalDetailCatFilter: 'All',
             expandedCategories: []
         };
 
-        // 載入快取資料
+        // Cache Load
         const cachedState = localStorage.getItem('seoul2026_cache');
         if (cachedState) {
             try {
@@ -604,69 +603,21 @@
             } catch(e) { console.warn("Cache error"); }
         }
 
-        // 若尚無必買資料，提供預覽用商品
-        if (!state.shopProducts || state.shopProducts.length === 0) {
-            state.shopProducts = [
-                {
-                    "Name": "高山飛驒牛味增煎餅禮盒",
-                    "Location": "高山老街",
-                    "Category": "伴手禮",
-                    "Image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80",
-                    "Description": "鹹香濃郁的飛驒牛風味煎餅，獨立小包裝適合分送同事與親友，保存期限約 90 天。",
-                    "actual price": "1,680",
-                    "Status": ""
-                },
-                {
-                    "Name": "白川鄉合掌造造型香氛擴香石",
-                    "Location": "白川鄉",
-                    "Category": "雜貨",
-                    "Image": "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=500&q=80",
-                    "Description": "手工製作合掌屋造型陶瓷擴香石，附檜木精油，可放在書桌或車內散發淡淡森林香氣。",
-                    "actual price": "2,400",
-                    "Status": ""
-                },
-                {
-                    "Name": "名古屋限定抹茶夾心餅乾",
-                    "Location": "名古屋市區",
-                    "Category": "點心",
-                    "Image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=80",
-                    "Description": "使用西尾抹茶粉製作的酥脆餅乾夾心，甜度適中帶茶香，榮站與名古屋車站皆可買到。",
-                    "actual price": "1,296",
-                    "Status": "Purchased"
-                },
-                {
-                    "Name": "吉卜力公園大倉庫限定帆布托特包",
-                    "Location": "愛・地球博紀念公園",
-                    "Category": "紀念品",
-                    "Image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=500&q=80",
-                    "Description": "厚磅棉帆布托特包，附內袋與暗扣，容量可放水壺、折疊傘與相機，日常通勤也很百搭。",
-                    "actual price": "3,850",
-                    "Status": ""
-                }
-            ];
-            state.shopProducts.forEach(item => {
-                const name = getProductName(item);
-                const status = (item['Status'] || '').toString().trim().toLowerCase();
-                if (status === 'purchased') state.shopPurchased[name] = true;
-            });
-        }
-
         // Helpers
-        let toastTimer = null;
         function showToast(msg) {
-            const el = document.getElementById('toastMsg');
-            if (!el) return;
-            el.innerText = msg;
-            el.classList.remove('hidden');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                el.classList.add('hidden');
+            const box = document.getElementById('toastBox');
+            if (!box) return;
+            box.innerText = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
             }, 2200);
         }
 
         function formatMoney(n) { return Math.round(n).toLocaleString('en-US'); }
         function generateId() { return Date.now().toString(36) + Math.random().toString(36).substr(2); }
-        function escapeStr(str) { return (str || '').replace(/'/g, "\\'").replace(/"/g, '"'); }
+        function escapeStr(str) { return (str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
         function getProductName(item) { return (item['Name'] || item['名稱'] || item['商品名稱'] || '').trim(); }
 
         function ensureProtocol(url) {
@@ -760,7 +711,7 @@
         function confirmAddDay() {
             const dayName = document.getElementById('newDayNameInput').value.trim();
             const dayDate = normalizeDate(document.getElementById('newDayDateInput').value.trim());
-            if (!dayName) return showToast('⚠️ 請輸入天數名稱（例如 Day 7）');
+            if (!dayName) return showToast('請輸入天數名稱（例如 Day 7）');
 
             const existIdx = state.itinerary.findIndex(d => d.day.toLowerCase() === dayName.toLowerCase());
             if (existIdx !== -1) {
@@ -773,7 +724,6 @@
             document.getElementById('addDayModal').classList.add('hidden');
             saveCache();
             render();
-            showToast(`🌱 已新增 ${dayName}`);
         }
 
         // --- Core Functions ---
@@ -816,9 +766,9 @@
 
         function submitExpense() {
             const amt = Math.round(parseFloat(document.getElementById('exAmt').value)) || 0;
-            if(!amt) return showToast('⚠️ 請輸入金額');
+            if(!amt) return showToast('請輸入金額');
             
-            const isEdit = !!state.editingId;
+            const isUpdating = !!state.editingId;
             const item = {
                 id: state.editingId || generateId(),
                 date: document.getElementById('exDate').value,
@@ -837,7 +787,7 @@
                 }
             };
             
-            if(isEdit) {
+            if(isUpdating) {
                 const idx = state.expenses.findIndex(e => e.id === state.editingId);
                 if(idx !== -1) state.expenses[idx] = item;
                 state.editingId = null;
@@ -845,10 +795,10 @@
                 state.expenses.push(item);
             }
             
-            syncData('expense', isEdit ? 'update' : 'add', { item: item });
+            syncData('expense', isUpdating ? 'update' : 'add', { item: item });
             saveCache();
             render();
-            showToast('✅ 記帳已儲存');
+            showToast('✅ 已儲存記帳');
         }
 
         function deleteExpense(id) {
@@ -891,7 +841,7 @@
             const src = document.getElementById('depositSource').value;
             const date = document.getElementById('depDate').value;
             
-            if(!amt || !src) return showToast('⚠️ 請選擇出資人並輸入金額');
+            if(!amt || !src) return showToast('請填寫完整入金資訊');
             
             const item = {
                 id: generateId(), date: date, cat: '公費入金', amount: amt, currency: 'JPY', 
@@ -903,7 +853,7 @@
             saveCache();
             document.getElementById('depositModal').classList.add('hidden');
             render();
-            showToast('💰 公費入金已記錄');
+            showToast('💰 公費入金已存入');
         }
 
         function openCalc() { document.getElementById('calcModal').classList.remove('hidden'); calcClear(); }
@@ -953,7 +903,6 @@
             saveCache();
             render();
             if(evt) syncData('itinerary', 'update', { dayIdx: state.activeDay, event: evt });
-            showToast('✅ 行程已儲存');
         }
 
         function addEvent() {
@@ -989,10 +938,8 @@
              document.getElementById('deleteModal').classList.add('hidden');
              saveCache();
              render();
-             showToast('🗑️ 已刪除項目');
         }
 
-        // --- 必買商品篩選與詳情視窗控制 ---
         function setupShopTabs() {
             const locContainer = document.getElementById('shopLocationSelect');
             const catContainer = document.getElementById('shopCategorySelect');
@@ -1037,86 +984,73 @@
             render();
         }
 
-        // 開啟必買商品完整詳情彈出視窗
+        // --- Shop Detail Modal (點擊商品卡跳出視窗顯示完整內容) ---
         function openShopDetailModal(name) {
-            if (!name) return;
             const item = state.shopProducts.find(p => getProductName(p) === name);
             if (!item) return;
 
-            state.viewingShopName = name;
-            const desc = item['Description'] || item['描述'] || '';
+            state.viewingShopItemName = name;
+            const desc = item['Description'] || item['描述'] || '尚無商品詳細說明';
             const loc = (item['Location'] || item['地點'] || '未分類').trim();
             const cat = (item['Category'] || item['類別'] || '未分類').trim();
             const actualPrice = item['actual price'] || item['實際價格'] || item['Actual Price'] || '';
             const imageRaw = item['Image'] || item['image'] || item['圖片'] || '';
             const gid = getGoogleDriveId(imageRaw);
             const isPurchased = state.shopPurchased[name] === true;
-            const safeName = name.replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
-            let imgHtml = `<div class="w-full h-56 bg-sage-pale flex flex-col items-center justify-center text-xs text-text-sub gap-2"><i class="fa-solid fa-image text-2xl opacity-50"></i><span>尚無商品圖片</span></div>`;
+            const imgContainer = document.getElementById('shopDetailImage');
             if (gid) {
-                imgHtml = `<div class="w-full aspect-square max-h-64 bg-sage-pale relative overflow-hidden"><img src="https://lh3.googleusercontent.com/d/${gid}=s800" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/EDF2EA/4A7C59?text=No+Image'"></div>`;
+                imgContainer.innerHTML = `<img src="https://lh3.googleusercontent.com/d/${gid}=s800" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400?text=No+Image'">`;
             } else if (imageRaw) {
-                imgHtml = `<div class="w-full aspect-square max-h-64 bg-sage-pale relative overflow-hidden"><img src="${imageRaw}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/EDF2EA/4A7C59?text=No+Image'"></div>`;
+                imgContainer.innerHTML = `<img src="${imageRaw}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400?text=No+Image'">`;
+            } else {
+                imgContainer.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center text-text-sub"><i class="fa-solid fa-image text-3xl mb-2 opacity-40"></i><span class="text-xs font-bold">無商品圖片</span></div>`;
             }
 
-            const container = document.getElementById('shopDetailContent');
-            if (!container) return;
-
-            container.innerHTML = `
-                ${imgHtml}
-                <div class="p-5 space-y-4">
-                    <div>
-                        <div class="flex flex-wrap gap-1.5 mb-2">
-                            <span class="bg-sage-pale text-sage-dark text-xs font-bold px-2.5 py-1 rounded-full border border-[#D4CEBD]">📍 ${loc}</span>
-                            <span class="bg-sage-light text-sage-dark text-xs font-bold px-2.5 py-1 rounded-full">🏷️ ${cat}</span>
-                            ${isPurchased ? `<span class="bg-sage-dark text-[#FFFDF7] text-xs font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-check mr-1"></i>已購買</span>` : ''}
-                        </div>
-                        <h3 class="text-xl font-black text-text-main leading-snug break-words">${name}</h3>
-                    </div>
-
-                    ${actualPrice ? `
-                    <div class="bg-red-50/80 border-2 border-red-100 rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
-                        <span class="text-xs font-bold text-text-sub">預估 / 實際價格</span>
-                        <span class="text-base font-black text-func-red font-mono">¥${actualPrice}</span>
-                    </div>` : ''}
-
-                    <div class="bg-sage-pale/70 border-2 border-dashed border-[#D4CEBD] rounded-2xl p-3.5">
-                        <div class="text-[11px] font-bold text-sage-dark mb-1">📝 商品說明與備註</div>
-                        <p class="text-sm text-text-main whitespace-pre-wrap break-words leading-relaxed">${desc || '目前尚未填寫詳細描述'}</p>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2.5 pt-1">
-                        <button type="button" onclick="window.toggleShopFromDetail('${safeName}')" class="py-2.5 px-3 rounded-full text-xs font-bold border-2 transition active:scale-95 flex items-center justify-center gap-1.5 ${isPurchased ? 'bg-[#F2EFE6] text-text-sub border-[#D4CEBD]' : 'bg-sage-light text-sage-dark border-sage-main'}">
-                            <i class="fa-solid ${isPurchased ? 'fa-rotate-left' : 'fa-check'}"></i>
-                            ${isPurchased ? '標記為未買' : '標記已購買'}
-                        </button>
-                        <button type="button" onclick="window.closeShopDetailModal(); window.openShopFormModal('edit', '${safeName}')" class="py-2.5 px-3 rounded-full text-xs font-bold btn-primary flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-pen"></i> 編輯商品
-                        </button>
-                    </div>
-                </div>
+            document.getElementById('shopDetailBadges').innerHTML = `
+                <span class="bg-sage-pale text-sage-dark text-xs font-bold px-2.5 py-1 rounded-full border border-sage-light">📍 ${loc}</span>
+                <span class="bg-sage-light text-sage-dark text-xs font-bold px-2.5 py-1 rounded-full">🏷️ ${cat}</span>
+                ${isPurchased ? '<span class="bg-sage-dark text-white text-xs font-bold px-2.5 py-1 rounded-full">✅ 已購買</span>' : ''}
             `;
+
+            document.getElementById('shopDetailName').innerText = name;
+            document.getElementById('shopDetailDesc').innerText = desc;
+
+            const priceEl = document.getElementById('shopDetailPrice');
+            if (actualPrice) {
+                priceEl.innerText = `💰 參考/實際價格：¥${actualPrice}`;
+                priceEl.classList.remove('hidden');
+            } else {
+                priceEl.classList.add('hidden');
+            }
+
+            const toggleBtn = document.getElementById('shopDetailToggleBuyBtn');
+            if (isPurchased) {
+                toggleBtn.className = 'py-2.5 px-3 rounded-full text-sm font-bold bg-sage-pale text-sage-dark border-2 border-sage-main transition active:scale-95';
+                toggleBtn.innerHTML = '<i class="fa-solid fa-rotate-left mr-1"></i>取消已買';
+            } else {
+                toggleBtn.className = 'py-2.5 px-3 rounded-full text-sm font-bold btn-primary transition active:scale-95';
+                toggleBtn.innerHTML = '<i class="fa-solid fa-check mr-1"></i>標記已買';
+            }
+            toggleBtn.onclick = function() {
+                toggleShopItem(null, name);
+                openShopDetailModal(name);
+            };
+
+            document.getElementById('shopDetailEditBtn').onclick = function() {
+                closeShopDetailModal();
+                openShopFormModal('edit', name);
+            };
 
             document.getElementById('shopDetailModal').classList.remove('hidden');
         }
 
         function closeShopDetailModal() {
-            state.viewingShopName = null;
+            state.viewingShopItemName = null;
             document.getElementById('shopDetailModal').classList.add('hidden');
         }
 
-        function toggleShopFromDetail(name) {
-            const newState = !state.shopPurchased[name];
-            state.shopPurchased[name] = newState;
-            saveCache();
-            syncShopUpdate(name, { status: newState ? 'Purchased' : '' });
-            render();
-            openShopDetailModal(name);
-            showToast(newState ? '✅ 已標記為購買完成' : '↩️ 已恢復為未購買');
-        }
-
-        // 開啟新增 / 編輯商品表單
+        // --- Shop Form Modal (Add & Edit) ---
         function openShopFormModal(mode = 'add', itemName = null) {
             const locSelect = document.getElementById('newShopLoc');
             const catSelect = document.getElementById('newShopCat');
@@ -1133,12 +1067,12 @@
             });
 
             let locHtml = '<option value="" disabled selected>請選擇地點...</option>';
-            locations.forEach(loc => { locHtml += `<option value="${escapeStr(loc)}">${escapeStr(loc)}</option>`; });
+            locations.forEach(loc => { locHtml += `<option value="${escapeStr(loc)}">${loc}</option>`; });
             locHtml += '<option value="__NEW__">➕ 新增自訂地點...</option>';
             locSelect.innerHTML = locHtml;
 
             let catHtml = '<option value="" disabled selected>請選擇分類...</option>';
-            categories.forEach(cat => { catHtml += `<option value="${escapeStr(cat)}">${escapeStr(cat)}</option>`; });
+            categories.forEach(cat => { catHtml += `<option value="${escapeStr(cat)}">${cat}</option>`; });
             catHtml += '<option value="__NEW__">➕ 新增自訂分類...</option>';
             catSelect.innerHTML = catHtml;
 
@@ -1265,7 +1199,7 @@
 
         function submitShopItem() {
             const name = document.getElementById('newShopName').value.trim();
-            if (!name) return showToast('⚠️ 商品名稱為必填項目！');
+            if (!name) return showToast('商品名稱為必填項目！');
 
             let loc = document.getElementById('newShopLoc').value;
             if (loc === '__NEW__') loc = document.getElementById('customShopLoc').value.trim();
@@ -1293,7 +1227,6 @@
                     }
                 }
                 syncShopUpdate(oldName, { name: name, location: loc, category: cat, image: img, description: desc, actualPrice: price });
-                showToast('📝 已更新商品資訊');
             } else {
                 state.shopPurchased[name] = false;
                 const existingIndex = state.shopProducts.findIndex(p => getProductName(p) === name);
@@ -1301,7 +1234,6 @@
                 else state.shopProducts.unshift(newItem); 
                 
                 syncShopAdd(name, loc, cat, img, desc, price);
-                showToast('🛍️ 已新增必買商品');
             }
 
             saveCache();
@@ -1315,14 +1247,17 @@
             const newState = !isPurchased;
             state.shopPurchased[name] = newState;
             
-            const checkBtn = e.target;
-            const card = checkBtn.closest('.shop-card');
-            if (card) {
-                if (newState) card.classList.add('purchased');
-                else card.classList.remove('purchased');
+            if (e && e.target) {
+                const card = e.target.closest('.shop-card');
+                if (card) {
+                    if (newState) card.classList.add('purchased');
+                    else card.classList.remove('purchased');
+                }
+            } else {
+                render();
             }
             saveCache();
-            if(state.shopHidePurchased) setTimeout(() => render(), 300);
+            if(state.shopHidePurchased) setTimeout(() => render(), 250);
             syncShopUpdate(name, { status: newState ? 'Purchased' : '' });
         }
 
@@ -1590,10 +1525,10 @@
                 })
                 .catch(err => {
                     console.error("Load Error", err);
-                    if(btn) btn.innerText = '已就緒'; if(dot) dot.className = 'w-2 h-2 rounded-full bg-sage-main';
+                    if(btn) btn.innerText = '讀取失敗'; if(dot) dot.className = 'w-2 h-2 rounded-full bg-func-red';
                 }).finally(() => { render(); });
                 
-            setTimeout(() => { if(btn && btn.innerText === '讀取中...') { btn.innerText = '已就緒'; if(dot) dot.className = 'w-2 h-2 rounded-full bg-sage-main'; } }, 5000);
+            setTimeout(() => { if(btn && btn.innerText === '讀取中...') { btn.innerText = '連線逾時'; if(dot) dot.className = 'w-2 h-2 rounded-full bg-gray-400'; } }, 10000);
         }
 
         function loadChecklistData() {
@@ -1627,17 +1562,13 @@
             if (typeof Papa === 'undefined') return;
             Papa.parse(SHOP_CSV_URL, { download: true, header: true, skipEmptyLines: true,
                 complete: function(results) {
-                    const rows = results.data.filter(item => { const name = getProductName(item); return name && name.trim() !== ''; });
-                    if (rows.length > 0) {
-                        state.shopProducts = rows;
-                        state.shopProducts.forEach(item => {
-                            const name = getProductName(item);
-                            const status = (item['Status'] || item['狀態'] || '').toString().trim().toLowerCase();
-                            if (status === 'purchased' || status === 'v' || status === 'true' || status === '已購買') state.shopPurchased[name] = true;
-                        });
-                        saveCache();
-                    }
-                    if(state.activeTab === 'shop') render();
+                    state.shopProducts = results.data.filter(item => { const name = getProductName(item); return name && name.trim() !== ''; });
+                    state.shopProducts.forEach(item => {
+                        const name = getProductName(item);
+                        const status = (item['Status'] || item['狀態'] || '').toString().trim().toLowerCase();
+                        if (status === 'purchased' || status === 'v' || status === 'true' || status === '已購買') state.shopPurchased[name] = true;
+                    });
+                    saveCache(); if(state.activeTab === 'shop') render();
                 }
             });
         }
@@ -1846,7 +1777,6 @@
             setTimeout(() => { drawPieChart('personalPieChart', catTotals); }, 50);
         }
 
-        // --- 渲染必買頁面 ---
         function renderShop(c) {
             let html = `<div class="flex justify-between items-center mb-3 fade-in"><button type="button" onclick="window.toggleHidePurchased()" class="text-xs font-bold flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 transition-all ${state.shopHidePurchased ? 'bg-sage-dark text-white border-sage-dark shadow-sm' : 'bg-[#FFFDF7] text-text-sub border-[#D4CEBD] hover:bg-sage-pale'} active:scale-95"><i class="fa-solid ${state.shopHidePurchased ? 'fa-eye-slash' : 'fa-eye'}"></i>${state.shopHidePurchased ? '已隱藏買完' : '隱藏已買完'}</button><button type="button" onclick="window.openShopFormModal('add')" class="text-sm btn-primary px-5 py-2 rounded-full font-bold transition active:scale-95"><i class="fa-solid fa-plus mr-1"></i>新增商品</button></div>`;
 
@@ -1873,24 +1803,22 @@
                 const safeName = name.replace(/'/g, "\\'").replace(/"/g, '&quot;');
                 
                 let imgTag = `<div class="w-full h-full bg-sage-pale flex items-center justify-center text-xs text-text-sub">No Image</div>`;
-                if(gid) imgTag = `<img src="https://lh3.googleusercontent.com/d/${gid}=s400" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/300x300/EDF2EA/4A7C59?text=No+Image'">`;
-                else if(imageRaw) imgTag = `<img src="${imageRaw}" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/300x300/EDF2EA/4A7C59?text=No+Image'">`;
+                if(gid) imgTag = `<img src="https://lh3.googleusercontent.com/d/${gid}=s400" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/200?text=No+Image'">`;
+                else if(imageRaw) imgTag = `<img src="${imageRaw}" class="w-full h-full object-cover" loading="lazy">`;
 
                 html += `
                 <div class="shop-card ${isPurchased ? 'purchased' : ''}" onclick="window.openShopDetailModal('${safeName}')">
                     <div class="shop-card-img-container">
                         ${imgTag}
                         <div class="badge-purchased">Purchased</div>
-                        <div class="check-circle" title="標記已購買" onclick="window.toggleShopItem(event, '${safeName}')"></div>
+                        <div class="check-circle" onclick="window.toggleShopItem(event, '${safeName}')"></div>
                     </div>
                     <div class="shop-card-body">
                         <div class="flex justify-between items-start gap-1.5">
                             <h4 class="text-text-main font-[700] text-sm shop-title-clamp">${name}</h4>
-                            <button type="button" title="編輯商品" onclick="event.stopPropagation(); window.openShopFormModal('edit', '${safeName}')" class="text-sage-dark hover:scale-110 flex-shrink-0 bg-sage-pale w-5 h-5 rounded-full flex items-center justify-center transition shadow-sm">
-                                <i class="fa-solid fa-pen text-[9px]"></i>
-                            </button>
+                            <button type="button" onclick="event.stopPropagation(); window.openShopFormModal('edit', '${safeName}')" class="text-sage-dark hover:scale-110 flex-shrink-0 bg-sage-pale w-5 h-5 rounded-full flex items-center justify-center transition shadow-sm"><i class="fa-solid fa-pen text-[9px]"></i></button>
                         </div>
-                        <p class="text-text-sub text-xs shop-desc-clamp">${desc || '點擊查看完整商品資訊'}</p>
+                        <p class="text-text-sub text-xs shop-desc-clamp mt-1">${desc || '點擊查看完整內容'}</p>
                     </div>
                 </div>`;
             });
@@ -1931,9 +1859,9 @@
                     else { btn.classList.remove('active'); btn.classList.add('text-nav-inactive'); }
                 });
                 
-                if(state.activeTab === 'wallet' && state.walletMode === 'details' && state.personalDetailUser !== null) { app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-24"; renderPersonalDetails(app); return; }
+                if(state.activeTab === 'wallet' && state.walletMode === 'details' && state.personalDetailUser !== null) { app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-28"; renderPersonalDetails(app); return; }
 
-                app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-40";
+                app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-52";
 
                 if(state.activeTab === 'plan') {
                     if(dayTabs) { 
@@ -1950,7 +1878,7 @@
                     const sw = document.getElementById('walletToggle');
                     if(state.walletMode === 'record') { 
                         if(sw) { sw.classList.add('mode-record'); sw.classList.remove('mode-details'); }
-                        app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-44";
+                        app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-56";
                         renderWalletRecord(app); 
                     } else { 
                         if(dayTabs) {
@@ -1959,15 +1887,15 @@
                             dayTabs.innerHTML = tabsHtml; dayTabs.classList.remove('hidden'); dayTabs.classList.add('day-tabs-container');
                         }
                         if(sw) { sw.classList.remove('mode-record'); sw.classList.add('mode-details'); }
-                        app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-48";
+                        app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-56";
                         renderWalletDetails(app); 
                     }
                 }
-                else if(state.activeTab === 'list') { app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-24"; renderList(app); }
+                else if(state.activeTab === 'list') { app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-28"; renderList(app); }
                 else if(state.activeTab === 'shop') {
                     if(shopTabs) shopTabs.classList.remove('hidden');
                     setupShopTabs();
-                    app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-44";
+                    app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-[11.5rem]";
                     renderShop(app);
                 }
             } catch(e) { console.error("Render error:", e); const app = document.getElementById('app'); if(app) app.innerHTML = `<div class="text-red-500 p-4">渲染錯誤: ${e.message}</div>`; }
@@ -1978,14 +1906,13 @@
         window.submitExpense = submitExpense; window.openDepositModal = openDepositModal; window.setDepositSource = setDepositSource; window.submitDeposit = submitDeposit; window.deleteExpense = deleteExpense; window.editExpense = editExpense; window.cancelEdit = cancelEdit; window.openCalc = openCalc; window.closeCalc = closeCalc; window.calcAppend = calcAppend; window.calcClear = calcClear; window.calcBackspace = calcBackspace; window.calcConfirm = calcConfirm; window.toggleEvent = toggleEvent; window.startEdit = startEdit; window.updateVal = updateVal; window.saveAndClose = saveAndClose; window.addEvent = addEvent; window.askDelete = askDelete; window.confirmDelete = confirmDelete; window.toggleCheck = toggleCheck; window.toggleCategory = toggleCategory;
         
         window.filterShopLocation = filterShopLocation; window.filterShopCategory = filterShopCategory; window.toggleShopItem = toggleShopItem; window.toggleHidePurchased = toggleHidePurchased;
-        window.openShopDetailModal = openShopDetailModal; window.closeShopDetailModal = closeShopDetailModal; window.toggleShopFromDetail = toggleShopFromDetail;
+        window.openShopDetailModal = openShopDetailModal; window.closeShopDetailModal = closeShopDetailModal;
         window.openShopFormModal = openShopFormModal; window.closeShopFormModal = closeShopFormModal; window.handleShopAddChange = handleShopAddChange; window.submitShopItem = submitShopItem; window.handleImageUpload = handleImageUpload; window.askDeleteShop = askDeleteShop;
 
         window.openPersonalDetails = openPersonalDetails; window.closePersonalDetails = closePersonalDetails; window.filterPersonalDetails = filterPersonalDetails;
         
         window.switchDay = switchDay; window.router = router; window.loadAllData = loadAllData; window.render = render;
 
-        // 啟動初始渲染並載入雲端資料
         try { window.render(); } catch(e) { console.error("Initial setup failed", e); }
         loadAllData();
     </script>
