@@ -3,60 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Hokkaido Trip 2026 🪻</title>
+    <title>Travel Journal 2026 🌿</title>
     
+    <!-- PWA & 圖示設定 -->
     <link class="rounded-full" rel="icon" type="image/jpeg" href="IMG_2476.jpg">
     <link rel="apple-touch-icon" sizes="192x192" href="IMG_2476.jpg">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#F5F4F8">
+    <meta name="theme-color" content="#F6F4EB">
 
+    <!-- 外部套件：Tailwind CSS、FontAwesome、Google Fonts、PapaParse -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
     
     <script>
+        // Tailwind 自訂吉卜力森林系色票與陰影
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        'page-bg': '#F5F4F8',       
-                        'nav-bg': '#FFFFFF',        
-                        'nav-border': '#D8D4E1',
-                        'nav-text-active': '#5E5470', 
-                        'nav-text-inactive': '#B0A9BD',
-                        'sage-main': '#A79EB7',     
-                        'sage-dark': '#7A6E8C',     
-                        'sage-light': '#D8D4E1',    
-                        'sage-pale': '#EBE9F0',     
-                        'text-main': '#433E4A',     
-                        'text-sub': '#827A90',      
-                        'func-yellow': '#D6CAAA',   
-                        'func-red': '#C99494',      
-                        'func-blue': '#94A4C2',
-                        'card-warm': '#FFFFFF',
-                        'card-border': '#D8D4E1',
-                        'ac-blue': '#94A4C2',
-                        'ac-brown': '#9C897B',
+                        'page-bg': '#F6F4EB',         /* 畫紙米白 */
+                        'nav-bg': '#FFFDF7',          /* 暖白木紋感 */
+                        'nav-border': '#D4CEBD',      /* 鉛筆素描邊框 */
+                        'nav-text-active': '#3A5A40', /* 深森林綠 */
+                        'nav-text-inactive': '#A39E8E',
+                        'sage-main': '#78A57E',       /* 龍貓森林綠 */
+                        'sage-dark': '#4A7C59',       /* 苔蘚深綠 */
+                        'sage-light': '#DCE8D8',      /* 嫩葉淺綠 */
+                        'sage-pale': '#EDF2EA',       /* 晨霧淡綠 */
+                        'text-main': '#3B362E',       /* 炭筆深棕 */
+                        'text-sub': '#7D7567',        /* 樹皮暖灰 */
+                        'func-yellow': '#E8B954',     /* 向日葵暖黃 */
+                        'func-red': '#D97862',        /* 紅磚屋瓦紅 */
+                        'func-blue': '#6FA3C7',       /* 宮崎駿天空藍 */
+                        'card-warm': '#FFFDF7',
+                        'card-border': '#D4CEBD',
+                        'ac-blue': '#6FA3C7',
+                        'ac-brown': '#9C7A5B',
                     },
                     fontFamily: { cute: ['"Zen Maru Gothic"', 'sans-serif'] },
                     boxShadow: {
-                        'paper': '3px 3px 0px #D8D4E1', 
-                        'floating': '0 8px 24px -4px rgba(122, 110, 140, 0.15)', 
-                        'sticker': '2px 2px 0px rgba(122, 110, 140, 0.5)',
-                        'soft-card': '0 8px 20px rgba(0,0,0,0.08)',
+                        'paper': '3px 3px 0px #D4CEBD', 
+                        'floating': '0 8px 24px -4px rgba(74, 124, 89, 0.18)', 
+                        'sticker': '2px 2px 0px rgba(74, 124, 89, 0.45)',
+                        'soft-card': '0 8px 20px rgba(59, 54, 46, 0.08)',
                     }
                 }
             }
         }
     </script>
     <style>
+        /* 全域水彩畫紙背景與字體 */
         body { 
-            background-color: #F5F4F8; 
-            background-image: radial-gradient(#EBE9F0 1.5px, transparent 1.5px); 
-            background-size: 24px 24px; 
-            color: #433E4A; 
+            background-color: #F6F4EB; 
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(111, 163, 199, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(120, 165, 126, 0.16) 0%, transparent 50%),
+                radial-gradient(#DFD9C8 1.5px, transparent 1.5px); 
+            background-size: 100% 100%, 100% 100%, 24px 24px; 
+            background-attachment: fixed;
+            color: #3B362E; 
             font-family: "Zen Maru Gothic", sans-serif; 
             -webkit-tap-highlight-color: transparent; 
             padding-bottom: 140px; 
@@ -65,33 +73,33 @@
         
         .safe-top-padding { padding-top: max(5rem, env(safe-area-inset-top)); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
-        .fade-in { animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
         
-        /* UI Components */
+        /* 輸入框與下拉選單手繪風格 */
         .ac-input, .ac-textarea, .ac-select { 
             width: 100% !important; 
-            background-color: #FFFFFF; 
-            border: 2px solid #D8D4E1; 
+            background-color: #FFFDF7; 
+            border: 2px solid #D4CEBD; 
             padding: 0.5rem 1rem; 
-            color: #433E4A; 
+            color: #3B362E; 
             font-weight: 700; 
             outline: none; 
             transition: all 0.2s; 
-            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); 
+            box-shadow: 0 1px 2px 0 rgba(59, 54, 46, 0.05); 
             box-sizing: border-box !important; 
             max-width: 100% !important; 
         }
-        .ac-input:focus, .ac-textarea:focus, .ac-select:focus { border-color: #7A6E8C; }
+        .ac-input:focus, .ac-textarea:focus, .ac-select:focus { border-color: #4A7C59; background-color: #FFFFFF; }
         .ac-input, .ac-select { border-radius: 9999px; }
         .ac-textarea { border-radius: 1.5rem; }
-        .ac-input::placeholder, .ac-textarea::placeholder { color: #B0A9BD; font-weight: 500; }
+        .ac-input::placeholder, .ac-textarea::placeholder { color: #A39E8E; font-weight: 500; }
         
         .ac-select { 
             appearance: none;
             -webkit-appearance: none;
             -moz-appearance: none;
-            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24'%3e%3cpath stroke='%23827A90' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3e%3c/svg%3e");
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24'%3e%3cpath stroke='%234A7C59' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M19 9l-7 7-7-7'/%3e%3c/svg%3e");
             background-position: right 1rem center;
             background-repeat: no-repeat;
             background-size: 1.25rem 1.25rem;
@@ -106,121 +114,182 @@
             width: 100% !important;
         }
 
-        .input-gray-border { border-color: #D1D5DB; }
-        .input-gray-border:focus { border-color: #7A6E8C; }
+        .input-gray-border { border-color: #D4CEBD; }
+        .input-gray-border:focus { border-color: #4A7C59; }
 
-        .ac-card { background: #FFFFFF; border-radius: 24px; box-shadow: 3px 3px 0px #D8D4E1; border: 2px solid #FFFFFF; overflow: hidden; width: 100%; box-sizing: border-box; }
+        .ac-card { 
+            background: #FFFDF7; 
+            border-radius: 24px; 
+            box-shadow: 3px 3px 0px #D4CEBD; 
+            border: 2px solid #E5E0D0; 
+            overflow: hidden; 
+            width: 100%; 
+            box-sizing: border-box; 
+        }
         
-        /* Nav & Tabs */
-        .day-tabs-container { display: flex; gap: 8px; padding: 8px 12px; width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; }
+        /* 樹葉造型天數標籤 */
+        .day-tabs-container { display: flex; gap: 8px; padding: 8px 12px; width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; align-items: center; }
         .day-tabs-container::-webkit-scrollbar { display: none; }
-        .day-pill { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 9999px; font-size: 13px; font-weight: 700; color: #A79EB7; background-color: #FFFFFF; border: 2px solid #D8D4E1; transition: all 0.2s; cursor: pointer; box-shadow: 2px 2px 0px #D8D4E1; min-width: 70px; whitespace-nowrap; }
-        .day-pill.active { background-color: #EBE9F0; color: #433E4A; border-color: #7A6E8C; box-shadow: inset 0 2px 4px rgba(122, 110, 140, 0.05); transform: translateY(1px); }
+        .day-pill { 
+            flex: 0 0 auto; display: flex; align-items: center; justify-content: center; 
+            padding: 7px 15px; border-radius: 18px 6px 18px 6px;
+            font-size: 13px; font-weight: 700; color: #7D7567; 
+            background-color: #FFFDF7; border: 2px solid #D4CEBD; 
+            transition: all 0.2s; cursor: pointer; box-shadow: 2px 2px 0px #D4CEBD; 
+            min-width: 68px; white-space: nowrap; 
+        }
+        .day-pill.active { 
+            background-color: #4A7C59; color: #FFFDF7; border-color: #3A5A40; 
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15); transform: translateY(1px); 
+        }
+        .day-pill-add {
+            flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+            padding: 7px 14px; border-radius: 9999px; font-size: 12px; font-weight: 800;
+            color: #4A7C59; background-color: #DCE8D8; border: 2px dashed #78A57E;
+            transition: all 0.2s; cursor: pointer; white-space: nowrap;
+        }
+        .day-pill-add:active { transform: scale(0.95); }
         
-        .plan-detail { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; background: #FAFAFA; }
-        .plan-detail.expanded { max-height: 2000px; transition: max-height 0.6s ease-in; border-top: 2px dashed #D8D4E1; position: relative; z-index: 10; }
+        /* 行程展開明細動畫 */
+        .plan-detail { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; background: #F9F7F0; }
+        .plan-detail.expanded { max-height: 2000px; transition: max-height 0.6s ease-in; border-top: 2px dashed #D4CEBD; position: relative; z-index: 10; }
         
-        .segment-control { position: relative; display: flex; background-color: #EBE9F0; border-radius: 999px; padding: 4px; cursor: pointer; border: 2px solid #D8D4E1; width: 220px; margin: 0 auto; height: 52px; user-select: none; }
-        .segment-glider { position: absolute; top: 4px; left: 4px; width: calc(50% - 4px); height: calc(100% - 8px); background-color: #FFFFFF; border-radius: 999px; box-shadow: 0 2px 8px rgba(122, 110, 140, 0.1); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 1; }
-        .segment-item { flex: 1; text-align: center; z-index: 2; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #A79EB7; transition: color 0.3s ease; position: relative; }
+        /* 記帳頁籤分段切換器 */
+        .segment-control { position: relative; display: flex; background-color: #EDF2EA; border-radius: 999px; padding: 4px; cursor: pointer; border: 2px solid #D4CEBD; width: 220px; margin: 0 auto; height: 52px; user-select: none; }
+        .segment-glider { position: absolute; top: 4px; left: 4px; width: calc(50% - 4px); height: calc(100% - 8px); background-color: #FFFDF7; border-radius: 999px; box-shadow: 0 2px 8px rgba(74, 124, 89, 0.15); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 1; }
+        .segment-item { flex: 1; text-align: center; z-index: 2; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #7D7567; transition: color 0.3s ease; position: relative; }
         .segment-control.mode-details .segment-glider { transform: translateX(100%); }
-        .segment-control.mode-record .item-record { color: #433E4A; }
-        .segment-control.mode-details .item-details { color: #433E4A; }
+        .segment-control.mode-record .item-record { color: #3A5A40; }
+        .segment-control.mode-details .item-details { color: #3A5A40; }
         
+        /* 計算機按鈕網格 */
         .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
         .calc-btn { 
             font-size: 1.25rem; font-weight: 700; border-radius: 1.5rem; transition: transform 0.2s; 
             display: flex; align-items: center; justify-content: center; user-select: none; cursor: pointer; 
-            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); height: 3.5rem; border: 2px solid #EBE9F0; 
-            background-color: #FFFFFF; color: #433E4A;
+            box-shadow: 2px 2px 0px #D4CEBD; height: 3.5rem; border: 2px solid #E5E0D0; 
+            background-color: #FFFDF7; color: #3B362E;
         }
         .calc-btn:active { transform: scale(0.95); }
-        .calc-eq { background-color: #7A6E8C; color: #FFFFFF; border-color: #7A6E8C; }
-        .modal-overlay { background: rgba(122, 110, 140, 0.4); backdrop-filter: blur(4px); }
+        .calc-eq { background-color: #4A7C59; color: #FFFDF7; border-color: #3A5A40; }
+        .modal-overlay { background: rgba(59, 54, 46, 0.45); backdrop-filter: blur(4px); }
         
-        /* Nav */
+        /* 底部導覽列 */
         .nav-btn { 
             flex: 1; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 0.375rem; 
-            height: 3rem; border-radius: 9999px; transition: all 0.2s; font-weight: 700; letter-spacing: 0.1em; color: #827A90; 
+            height: 3rem; border-radius: 9999px; transition: all 0.2s; font-weight: 700; letter-spacing: 0.1em; color: #7D7567; 
         }
         .nav-btn i { font-size: 1.25rem; margin-bottom: 0.125rem; } 
         .nav-btn span { font-size: 13px; }
-        .nav-btn.active { background-color: #FDFCFD; color: #5E5470; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+        .nav-btn.active { background-color: #DCE8D8; color: #3A5A40; box-shadow: inset 0 1px 3px rgba(58, 90, 64, 0.15); }
         .bottom-nav { height: 5.5rem; }
         
         #app { min-height: 100vh; padding-bottom: 160px; }
         
-        /* Checkbox */
+        /* 清單勾選框 */
         .cb-container { display: block; position: relative; padding-left: 35px; margin-bottom: 12px; cursor: pointer; font-size: 16px; user-select: none; }
         .cb-container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; }
-        .checkmark { position: absolute; top: 0; left: 0; height: 24px; width: 24px; background-color: #fff; border-radius: 8px; border: 2px solid #D8D4E1; }
-        .cb-container:hover input ~ .checkmark { background-color: #EBE9F0; }
-        .cb-container input:checked ~ .checkmark { background-color: #7A6E8C; border-color: #7A6E8C; }
+        .checkmark { position: absolute; top: 0; left: 0; height: 24px; width: 24px; background-color: #FFFDF7; border-radius: 8px; border: 2px solid #D4CEBD; }
+        .cb-container:hover input ~ .checkmark { background-color: #EDF2EA; }
+        .cb-container input:checked ~ .checkmark { background-color: #4A7C59; border-color: #4A7C59; }
         .checkmark:after { content: ""; position: absolute; display: none; }
         .cb-container input:checked ~ .checkmark:after { display: block; }
-        .cb-container .checkmark:after { left: 8px; top: 4px; width: 6px; height: 12px; border: solid white; border-width: 0 3px 3px 0; transform: rotate(45deg); }
-        .item-text { transition: all 0.2s; color: #433E4A; }
-        .cb-container input:checked ~ .item-text { text-decoration: line-through; color: #A79EB7; }
+        .cb-container .checkmark:after { left: 8px; top: 4px; width: 6px; height: 12px; border: solid #FFFDF7; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+        .item-text { transition: all 0.2s; color: #3B362E; }
+        .cb-container input:checked ~ .item-text { text-decoration: line-through; color: #A39E8E; }
         
-        /* Buttons */
-        .btn-primary, .btn-secondary, .btn-accent { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); transition: all 0.2s; border-width: 2px; border-style: solid; }
+        /* 按鈕樣式 */
+        .btn-primary, .btn-secondary, .btn-accent { box-shadow: 2px 2px 0px rgba(59, 54, 46, 0.15); transition: all 0.2s; border-width: 2px; border-style: solid; }
         .btn-primary:active, .btn-secondary:active, .btn-accent:active { transform: scale(0.95); }
-        .btn-primary { background-color: #7A6E8C; color: #FFFFFF; border-color: #7A6E8C; }
-        .btn-primary:hover { opacity: 0.9; }
-        .btn-secondary { background-color: #FFFFFF; color: #433E4A; border-color: #D8D4E1; }
-        .btn-secondary:hover { background-color: #EBE9F0; }
-        .btn-accent { background-color: #D6CAAA; color: #615C52; border-color: #D6CAAA; }
-        .btn-accent:hover { opacity: 0.9; }
+        .btn-primary { background-color: #4A7C59; color: #FFFDF7; border-color: #3A5A40; }
+        .btn-primary:hover { opacity: 0.92; }
+        .btn-secondary { background-color: #FFFDF7; color: #3B362E; border-color: #D4CEBD; }
+        .btn-secondary:hover { background-color: #EDF2EA; }
+        .btn-accent { background-color: #E8B954; color: #4A3B1C; border-color: #D4A33E; }
+        .btn-accent:hover { opacity: 0.92; }
         
-        /* Grid Layout */
+        /* 必買商品 2 欄網格排版 */
         .shop-grid { 
             display: grid; 
             grid-template-columns: repeat(2, 1fr); 
-            gap: 20px; 
+            gap: 16px; 
             padding-bottom: 100px;
-            padding-top: 10px;
-            align-items: start; 
+            padding-top: 8px;
+            align-items: stretch; 
         }
         @media (min-width: 768px) { .shop-grid { grid-template-columns: repeat(3, 1fr); } }
         
-        /* Shop Card */
+        /* 必買商品卡片：所有卡片大小與高度完全一致 */
         .shop-card { 
-            display: flex; flex-direction: column; height: auto; width: 100%; transition: all 0.3s; position: relative;
-            background-color: #FFFFFF; border: 1px solid #D8D4E1; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.05); overflow: hidden; 
+            display: flex; flex-direction: column; width: 100%; height: 100%; transition: all 0.2s ease; position: relative;
+            background-color: #FFFDF7; border: 2px solid #D4CEBD; border-radius: 20px; box-shadow: 3px 3px 0px #D4CEBD; overflow: hidden;
+            cursor: pointer;
+        }
+        .shop-card:hover {
+            border-color: #78A57E;
+            transform: translateY(-2px);
+        }
+        .shop-card:active {
+            transform: scale(0.98);
         }
         
         .shop-card-img-container {
             width: 100%;
             aspect-ratio: 1 / 1;
             position: relative;
-            background-color: #F5F4F8;
+            background-color: #EDF2EA;
+            flex-shrink: 0;
         }
         
         .shop-card-body {
             display: flex;
             flex-direction: column;
-            padding: 12px 16px 16px 16px;
+            justify-content: space-between;
+            padding: 10px 12px 12px 12px;
+            height: 88px; /* 固定一致高度，確保每張卡片高度完全相同 */
+            overflow: hidden;
+            position: relative;
         }
 
+        /* 標題限制 1 行、描述限制 2 行 */
+        .shop-title-clamp {
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.3;
+        }
+
+        .shop-desc-clamp {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.35;
+        }
+
+        /* 已購買狀態樣式 */
         .shop-card.purchased { 
-            background-color: #F9F9FB;
+            background-color: #F2EFE6;
         }
         .shop-card.purchased img {
             filter: grayscale(100%);
-            opacity: 0.7;
+            opacity: 0.65;
         }
         .shop-card.purchased h4, 
         .shop-card.purchased p {
-            color: #A79EB7;
+            color: #A39E8E;
             text-decoration: line-through;
         }
         
         .badge-purchased {
             position: absolute; top: 50%; left: 50%;
             transform: translate(-50%, -50%) rotate(-15deg) scale(0);
-            background-color: rgba(122, 110, 140, 0.95);
-            color: white; font-size: 14px; font-weight: bold;
-            padding: 6px 16px; border-radius: 50px; border: 2px solid white;
+            background-color: rgba(74, 124, 89, 0.95);
+            color: #FFFDF7; font-size: 14px; font-weight: bold;
+            padding: 6px 16px; border-radius: 50px; border: 2px solid #FFFDF7;
             box-shadow: 0 4px 15px rgba(0,0,0,0.15); z-index: 20; pointer-events: none;
             transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
@@ -228,27 +297,27 @@
         
         .check-circle { 
             position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; 
-            background: rgba(255,255,255,0.95); border-radius: 50%; 
+            background: rgba(255,253,247,0.95); border-radius: 50%; 
             display: flex; align-items: center; justify-content: center; z-index: 30; 
-            border: 1px solid #D8D4E1;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            border: 2px solid #D4CEBD;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
             cursor: pointer; 
             transition: transform 0.2s;
         }
         .check-circle:active { transform: scale(0.9); }
-        .check-circle::after { content: ''; width: 16px; height: 16px; border-radius: 50%; background-color: #D8D4E1; transition: background-color 0.2s; }
-        .shop-card.purchased .check-circle::after { background-color: #7A6E8C; }
+        .check-circle::after { content: ''; width: 16px; height: 16px; border-radius: 50%; background-color: #D4CEBD; transition: background-color 0.2s; }
+        .shop-card.purchased .check-circle::after { background-color: #4A7C59; }
 
         .dep-btn { 
             width: 100%; padding-top: 0.75rem; padding-bottom: 0.75rem; border-radius: 9999px; font-weight: 700; 
-            border: 2px solid #D8D4E1; transition: all 0.2s; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); 
-            background-color: #FFFFFF; color: #827A90; 
+            border: 2px solid #D4CEBD; transition: all 0.2s; box-shadow: 2px 2px 0px #D4CEBD; 
+            background-color: #FFFDF7; color: #7D7567; 
         }
         .dep-btn:hover { opacity: 0.9; }
         .dep-btn:active { transform: scale(0.95); }
         .dep-btn.active { 
-            background-color: #7A6E8C !important; color: #ffffff !important; border-color: #7A6E8C !important;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+            background-color: #4A7C59 !important; color: #FFFDF7 !important; border-color: #3A5A40 !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
             transform: scale(1.02) !important;
         }
     </style>
@@ -256,27 +325,32 @@
 <body class="font-cute">
 
     <script>
-        // API URLs
+        // Google Apps Script API 網址設定
         const ITINERARY_API_URL = 'https://script.google.com/macros/s/AKfycbzxqo9i1PjYYvv96O041LQWY6PsC3M4tIAVT93puATbWuYOAj9g_C8p2oBS2lEDuit3/exec'; 
         const WALLET_API_URL    = 'https://script.google.com/macros/s/AKfycbx4UGXPQcYj1llewcfCKw86EGRbUVr2GZlSDOg0VO6fsGiGoVn1NCzmbYKCpceLuvex/exec'; 
-        
-        // ⚠️ 請替換為您最新發佈的 GAS API 網址
         const SHOP_API_URL      = 'https://script.google.com/macros/s/AKfycbyVRLtEQRo_3K9aVWk9KckZyquWM6X7Btd3HGAUiouXDIWn1D5N01zX9xSD9B-H1Y_l/exec'; 
 
-        // CSV URLs
+        // Google Sheets CSV 網址設定
         const CHECKLIST_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTUFJYS6U-wqQv6d9AI-V0iW7DNsREniGC5OhzV-RCpOSJaqicfaN5i4LuXgDhlJy8LF2FcCVNx3l79/pub?output=csv';
         const SHOP_CSV_URL      = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vREVSza-V5N2uH1DUq5EVG9XNlvLN_bgat8Z4kXXN-2Qu_gyXLeXnE1hVqVyBjHkdOO2snjvOSQk9wa/pub?output=csv';
     </script>
 
-    <div class="fixed top-0 left-0 right-0 z-50 bg-[#F5F4F8]/95 backdrop-blur-md px-4 pt-10 pb-2 border-b border-[#D8D4E1]">
-        <div class="flex justify-between items-center mb-1 px-1 pt-2">
-            <h1 class="text-xl font-black text-text-main tracking-wide flex items-center gap-2"><span class="text-2xl">🪻</span> HOKKAIDO 2026</h1>
-            <div id="syncStatus" class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-[#D8D4E1] shadow-sm cursor-pointer hover:bg-white/80 transition active:scale-95" onclick="window.loadAllData()">
-                <div id="syncDot" class="w-2 h-2 rounded-full bg-gray-300"></div><span id="syncText" class="text-xs font-bold text-gray-400">讀取中</span>
+    <!-- 頂部導覽列 -->
+    <div class="fixed top-0 left-0 right-0 z-50 bg-[#F6F4EB]/95 backdrop-blur-md px-4 pt-6 pb-2 border-b-2 border-[#D4CEBD]">
+        <div class="flex justify-between items-center mb-1 px-1 pt-1">
+            <h1 class="text-xl font-black text-text-main tracking-wide flex items-center gap-2">
+                <span class="text-2xl">🌿</span> TRAVEL JOURNAL 2026
+            </h1>
+            <div id="syncStatus" class="flex items-center gap-2 bg-[#FFFDF7] px-3 py-1.5 rounded-full border-2 border-[#D4CEBD] shadow-sm cursor-pointer hover:bg-sage-pale transition active:scale-95" onclick="window.loadAllData()">
+                <div id="syncDot" class="w-2 h-2 rounded-full bg-sage-main"></div>
+                <span id="syncText" class="text-xs font-bold text-text-sub">已就緒</span>
             </div>
         </div>
         
+        <!-- 行程 / 明細天數頁籤 -->
         <div class="hidden" id="dayTabsContainer"></div>
+        
+        <!-- 記帳 / 明細切換器 -->
         <div class="hidden pb-1 mt-2" id="walletToggleWrapper">
             <div id="walletToggle" class="segment-control mode-record" onclick="window.toggleWalletMode()">
                 <div class="segment-glider"></div>
@@ -285,35 +359,56 @@
             </div>
         </div>
         
+        <!-- 必買地點與分類篩選列 -->
         <div class="hidden pb-2 mt-2 w-full max-w-sm mx-auto px-1" id="shopTabsContainer">
             <div class="grid grid-cols-2 gap-2">
                 <div class="select-wrapper">
-                    <select id="shopLocationSelect" class="ac-select text-center font-bold text-sage-dark shadow-sm bg-white px-2 text-sm" onchange="window.filterShopLocation(this.value)">
+                    <select id="shopLocationSelect" class="ac-select text-center font-bold text-sage-dark shadow-sm bg-[#FFFDF7] px-2 text-sm" onchange="window.filterShopLocation(this.value)">
                     </select>
                 </div>
                 <div class="select-wrapper">
-                    <select id="shopCategorySelect" class="ac-select text-center font-bold text-sage-dark shadow-sm bg-white px-2 text-sm" onchange="window.filterShopCategory(this.value)">
+                    <select id="shopCategorySelect" class="ac-select text-center font-bold text-sage-dark shadow-sm bg-[#FFFDF7] px-2 text-sm" onchange="window.filterShopCategory(this.value)">
                     </select>
                 </div>
             </div>
         </div>
     </div>
 
-    <main id="app" class="safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-48">
-        <div class="text-center text-text-sub mt-10 py-10 border-2 border-dashed border-[#D8D4E1] rounded-3xl">
-            <div class="animate-pulse">載入中...</div>
+    <!-- 主內容區 -->
+    <main id="app" class="safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-40">
+        <div class="text-center text-text-sub mt-10 py-10 border-2 border-dashed border-[#D4CEBD] rounded-3xl bg-[#FFFDF7]/60">
+            <div class="animate-pulse">🌱 正在翻開手繪旅途手札...</div>
         </div>
     </main>
 
-    <div id="syncModal" class="fixed inset-0 modal-overlay z-[90] hidden flex items-center justify-center p-4 fade-in">
-        <div class="ac-card p-6 w-auto bg-white flex flex-col items-center rounded-3xl">
-            <div class="animate-spin text-3xl mb-3 text-sage-dark"><i class="fa-solid fa-circle-notch"></i></div>
-            <div class="font-bold text-text-main">🪻 資料同步中...</div>
+    <!-- 提示訊息框 (替代 alert) -->
+    <div id="toastMsg" class="fixed top-28 left-1/2 -translate-x-1/2 z-[120] hidden bg-[#3A5A40] text-[#FFFDF7] text-xs font-bold px-4 py-2.5 rounded-full shadow-lg border border-sage-light transition-all"></div>
+
+    <!-- 新增天數 Modal -->
+    <div id="addDayModal" class="fixed inset-0 modal-overlay z-[85] hidden flex items-center justify-center p-4 fade-in">
+        <div class="ac-card p-6 w-full max-w-sm bg-[#FFFDF7] rounded-[2.5rem]">
+            <h3 class="text-xl font-black text-sage-dark mb-2 text-center">🌱 新增行程天數</h3>
+            <p class="text-xs text-text-sub text-center mb-4">新增後將自動擴增上方頁籤與記帳日期選單</p>
+            <div class="space-y-3">
+                <div>
+                    <label class="text-xs font-bold text-text-sub ml-2">天數名稱 (例如 Day 7)</label>
+                    <input type="text" id="newDayNameInput" placeholder="Day 7" class="ac-input text-sm py-2.5 mt-1">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-text-sub ml-2">日期 (MM/DD)</label>
+                    <input type="text" id="newDayDateInput" placeholder="06/30" class="ac-input text-sm py-2.5 mt-1">
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mt-6">
+                <button type="button" onclick="document.getElementById('addDayModal').classList.add('hidden')" class="py-2.5 rounded-full font-bold btn-secondary">取消</button>
+                <button type="button" onclick="window.confirmAddDay()" class="py-2.5 rounded-full font-bold btn-primary">確認新增</button>
+            </div>
         </div>
     </div>
 
+    <!-- 刪除確認 Modal -->
     <div id="deleteModal" class="fixed inset-0 modal-overlay z-[80] hidden flex items-center justify-center p-4 fade-in">
-        <div class="ac-card p-6 w-full max-w-sm text-center bg-white rounded-[2.5rem]">
+        <div class="ac-card p-6 w-full max-w-sm text-center bg-[#FFFDF7] rounded-[2.5rem]">
             <div class="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl text-func-red"><i class="fa-solid fa-trash-can"></i></div>
             <h3 class="text-xl font-black text-text-main mb-2">確定要刪除嗎？</h3>
             <p id="delMsg" class="text-sm text-text-sub mb-2">確認後將無法復原</p>
@@ -324,8 +419,9 @@
         </div>
     </div>
 
+    <!-- 公費入金 Modal -->
     <div id="depositModal" class="fixed inset-0 modal-overlay z-[80] hidden flex items-center justify-center p-4 fade-in">
-        <div class="ac-card p-6 w-full max-w-sm bg-white rounded-[2.5rem]">
+        <div class="ac-card p-6 w-full max-w-sm bg-[#FFFDF7] rounded-[2.5rem]">
             <h3 class="text-xl font-bold text-text-main mb-4 text-center">💰 公費入金</h3>
             <div class="space-y-4">
                 <div class="grid grid-cols-2 gap-3">
@@ -339,38 +435,28 @@
                     <input type="number" id="depositAmount" placeholder="輸入入金金額" class="ac-input pl-10 text-lg font-bold py-3 rounded-full">
                 </div>
                 <div class="select-wrapper mt-2">
-                    <select id="depDate" class="ac-select text-center">
-                        <option value="06/24">06/24</option>
-                        <option value="06/25">06/25</option>
-                        <option value="06/26">06/26</option>
-                        <option value="06/27">06/27</option>
-                        <option value="06/28">06/28</option>
-                        <option value="06/29">06/29</option>
-                        <option value="06/30">06/30</option>
-                    </select>
+                    <select id="depDate" class="ac-select text-center"></select>
                 </div>
-                <button type="button" onclick="window.submitDeposit()" class="ac-btn w-full btn-accent font-bold py-3.5 mt-2 rounded-full bg-func-yellow text-[#615C52] shadow-sm hover:opacity-90">確認存入</button>
-                <button type="button" onclick="document.getElementById('depositModal').classList.add('hidden')" class="w-full text-text-sub text-sm mt-2 font-bold hover:underline text-center block bg-sage-pale rounded-full py-3 hover:bg-gray-200 transition">取消</button>
+                <button type="button" onclick="window.submitDeposit()" class="ac-btn w-full btn-accent font-bold py-3.5 mt-2 rounded-full shadow-sm">確認存入</button>
+                <button type="button" onclick="document.getElementById('depositModal').classList.add('hidden')" class="w-full text-text-sub text-sm mt-2 font-bold hover:underline text-center block bg-sage-pale rounded-full py-3 transition">取消</button>
             </div>
         </div>
     </div>
 
-    <!-- 統一的新增 / 編輯商品表單 Modal -->
+    <!-- 新增 / 編輯必買商品表單 Modal -->
     <div id="shopFormModal" class="fixed inset-0 modal-overlay z-[100] hidden flex items-center justify-center p-4 fade-in">
-        <div class="ac-card p-6 w-full max-w-sm bg-white rounded-[2.5rem] max-h-[90vh] overflow-y-auto no-scrollbar relative">
+        <div class="ac-card p-6 w-full max-w-sm bg-[#FFFDF7] rounded-[2.5rem] max-h-[90vh] overflow-y-auto no-scrollbar relative">
             <h3 id="shopModalTitle" class="text-xl font-bold text-text-main mb-4 text-center">🛍️ 新增必買商品</h3>
             <div class="space-y-3">
                 <input type="text" id="newShopName" placeholder="商品名稱 (必填)" class="ac-input text-sm py-2.5">
                 
                 <div class="grid grid-cols-2 gap-2">
                     <div class="select-wrapper">
-                        <select id="newShopLoc" class="ac-select text-sm py-2.5" onchange="window.handleShopAddChange('Loc')">
-                            </select>
+                        <select id="newShopLoc" class="ac-select text-sm py-2.5" onchange="window.handleShopAddChange('Loc')"></select>
                         <input type="text" id="customShopLoc" placeholder="輸入自訂地點" class="ac-input text-sm py-2.5 mt-2 hidden border-func-blue">
                     </div>
                     <div class="select-wrapper">
-                        <select id="newShopCat" class="ac-select text-sm py-2.5" onchange="window.handleShopAddChange('Cat')">
-                            </select>
+                        <select id="newShopCat" class="ac-select text-sm py-2.5" onchange="window.handleShopAddChange('Cat')"></select>
                         <input type="text" id="customShopCat" placeholder="輸入自訂分類" class="ac-input text-sm py-2.5 mt-2 hidden border-func-blue">
                     </div>
                 </div>
@@ -378,8 +464,7 @@
                 <div class="relative flex items-center gap-2">
                     <input type="text" id="newShopImg" placeholder="圖片連結網址" class="ac-input text-sm py-2.5 flex-1 min-w-0">
                     <input type="file" id="shopImageUpload" accept="image/*" class="hidden" onchange="window.handleImageUpload(event)">
-                    <!-- 💡 修復照片上傳按鈕：加上 type="button" 避免被誤認，且重新打開時會重置 file 值 -->
-                    <button type="button" onclick="document.getElementById('shopImageUpload').click()" class="bg-[#94A4C2] text-white rounded-full px-4 py-2.5 text-[11px] font-bold shadow-sm whitespace-nowrap active:scale-95 transition flex-shrink-0">
+                    <button type="button" onclick="document.getElementById('shopImageUpload').click()" class="bg-func-blue text-white rounded-full px-4 py-2.5 text-[11px] font-bold shadow-sm whitespace-nowrap active:scale-95 transition flex-shrink-0">
                         <i class="fa-solid fa-cloud-arrow-up mr-1"></i>上傳
                     </button>
                 </div>
@@ -394,22 +479,32 @@
             </div>
             
             <div class="flex gap-2 mt-6">
-                <!-- 刪除按鈕 (編輯模式下顯示) -->
                 <button type="button" id="btnShopDelete" onclick="window.askDeleteShop()" class="hidden py-2.5 px-4 text-sm font-bold rounded-full bg-red-50 text-func-red shadow-sm active:scale-95 transition border border-red-100"><i class="fa-solid fa-trash-can"></i></button>
                 <button type="button" onclick="window.closeShopFormModal()" class="flex-1 py-2.5 text-sm font-bold rounded-full btn-secondary shadow-sm active:scale-95 transition">取消</button>
-                <button type="button" onclick="window.submitShopItem()" class="flex-1 py-2.5 text-sm font-bold rounded-full btn-primary text-white shadow-sm active:scale-95 transition">儲存</button>
+                <button type="button" onclick="window.submitShopItem()" class="flex-1 py-2.5 text-sm font-bold rounded-full btn-primary shadow-sm active:scale-95 transition">儲存</button>
             </div>
         </div>
     </div>
 
+    <!-- 點擊商品跳出的完整詳情 Modal -->
+    <div id="shopDetailModal" class="fixed inset-0 modal-overlay z-[95] hidden flex items-center justify-center p-4 fade-in" onclick="if(event.target === this) window.closeShopDetailModal()">
+        <div class="ac-card w-full max-w-sm bg-[#FFFDF7] rounded-[2.5rem] max-h-[88vh] overflow-y-auto no-scrollbar relative flex flex-col">
+            <button type="button" onclick="window.closeShopDetailModal()" class="absolute top-3 right-3 z-30 w-9 h-9 rounded-full bg-[#FFFDF7]/90 border-2 border-[#D4CEBD] text-text-main flex items-center justify-center shadow-sm hover:bg-sage-pale active:scale-95 transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="shopDetailContent"></div>
+        </div>
+    </div>
+
+    <!-- 計算機 Modal -->
     <div id="calcModal" class="fixed inset-0 bg-black/30 z-[60] hidden flex flex-col justify-end fade-in backdrop-blur-sm">
-        <div class="bg-white rounded-t-[2.5rem] p-6 shadow-2xl safe-bottom">
+        <div class="bg-[#FFFDF7] rounded-t-[2.5rem] p-6 shadow-2xl safe-bottom border-t-2 border-[#D4CEBD]">
             <div class="flex justify-between items-center mb-6">
                 <span class="text-text-main font-bold text-xl ml-2">🔢 計算機</span>
-                <button type="button" onclick="window.closeCalc()" class="w-10 h-10 rounded-full bg-sage-pale text-text-sub hover:bg-gray-200 transition"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" onclick="window.closeCalc()" class="w-10 h-10 rounded-full bg-sage-pale text-text-sub hover:bg-sage-light transition"><i class="fa-solid fa-xmark"></i></button>
             </div>
             
-            <div class="bg-[#FDFCFD] border-2 border-[#D8D4E1] p-4 rounded-3xl mb-6 text-right text-4xl font-mono text-text-main h-24 flex items-center justify-end font-bold shadow-inner" id="calcDisplay">0</div>
+            <div class="bg-[#F6F4EB] border-2 border-[#D4CEBD] p-4 rounded-3xl mb-6 text-right text-4xl font-mono text-text-main h-24 flex items-center justify-end font-bold shadow-inner" id="calcDisplay">0</div>
             
             <div class="calc-grid">
                 <div class="calc-btn calc-action" onclick="window.calcClear()">C</div>
@@ -439,28 +534,29 @@
         </div>
     </div>
     
+    <!-- 底部導覽列 -->
     <nav class="fixed bottom-6 left-6 right-6 bottom-nav bg-nav-bg rounded-[32px] shadow-floating z-50 flex justify-between items-center px-6 border-2 border-nav-border">
-        <button type="button" onclick="window.router('plan')" class="nav-btn" data-target="plan">
-            <i class="fa-solid fa-calendar-day"></i>
+        <button type="button" onclick="window.router('plan')" class="nav-btn active" data-target="plan">
+            <i class="fa-solid fa-compass"></i>
             <span>行程</span>
         </button>
         <button type="button" onclick="window.router('wallet')" class="nav-btn" data-target="wallet">
-            <i class="fa-solid fa-wallet"></i>
+            <i class="fa-solid fa-coins"></i>
             <span>記帳</span>
         </button>
         <button type="button" onclick="window.router('list')" class="nav-btn" data-target="list">
-            <i class="fa-solid fa-list-check"></i>
+            <i class="fa-solid fa-feather-pointed"></i>
             <span>清單</span>
         </button>
         <button type="button" onclick="window.router('shop')" class="nav-btn" data-target="shop">
-            <i class="fa-solid fa-bag-shopping"></i>
+            <i class="fa-solid fa-basket-shopping"></i>
             <span>必買</span>
         </button>
     </nav>
 
     <script type="module">
         // === Configuration ===
-        const config = { currencyRate: 0.2 }; // 日幣大約匯率為 0.2
+        const config = { currencyRate: 0.2 };
         const staticData = {
             itinerary: [ 
                 { day: 'Day 1', date: '06/24', events: [] }, 
@@ -468,24 +564,24 @@
                 { day: 'Day 3', date: '06/26', events: [] }, 
                 { day: 'Day 4', date: '06/27', events: [] },
                 { day: 'Day 5', date: '06/28', events: [] },
-                { day: 'Day 6', date: '06/29', events: [] },
-                { day: 'Day 7', date: '06/30', events: [] }
+                { day: 'Day 6', date: '06/29', events: [] }
             ],
             payers: ['公費支付', 'Andy 支付', 'Lynn 支付'],
             paymentMethods: ['現金', '富邦J', '台新Pay', '永豐大戶', '全支付', '全盈pay', '玉山Wallet', 'Suica', 'Paypay'],
             categories: ['餐飲', '購物', '門票', '交通', '住宿', '其他']
         };
 
-        // State
+        // 應用程式狀態（預設開啟 'plan' 行程頁籤）
         let state = {
             activeTab: 'plan', activeDay: 0,
             walletMode: 'record', walletDay: 0, walletFilter: 'all', expenseCurrency: 'JPY',
-            itinerary: staticData.itinerary,
+            itinerary: JSON.parse(JSON.stringify(staticData.itinerary)),
             expenses: [], 
             expandedEvents: [], deleteTargetId: null, deleteType: null, editingId: null, editingEventId: null,
             checklist: [], 
             checkedItems: JSON.parse(localStorage.getItem('checkedItems') || '{}'),
-            shopProducts: [], shopPurchased: {}, 
+            shopProducts: [], shopPurchased: {},
+            viewingShopName: null,
             shopLocationFilter: 'All',
             shopCategoryFilter: 'All',
             shopHidePurchased: false,
@@ -496,7 +592,7 @@
             expandedCategories: []
         };
 
-        // Cache Load
+        // 載入快取資料
         const cachedState = localStorage.getItem('seoul2026_cache');
         if (cachedState) {
             try {
@@ -508,7 +604,66 @@
             } catch(e) { console.warn("Cache error"); }
         }
 
+        // 若尚無必買資料，提供預覽用商品
+        if (!state.shopProducts || state.shopProducts.length === 0) {
+            state.shopProducts = [
+                {
+                    "Name": "高山飛驒牛味增煎餅禮盒",
+                    "Location": "高山老街",
+                    "Category": "伴手禮",
+                    "Image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80",
+                    "Description": "鹹香濃郁的飛驒牛風味煎餅，獨立小包裝適合分送同事與親友，保存期限約 90 天。",
+                    "actual price": "1,680",
+                    "Status": ""
+                },
+                {
+                    "Name": "白川鄉合掌造造型香氛擴香石",
+                    "Location": "白川鄉",
+                    "Category": "雜貨",
+                    "Image": "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=500&q=80",
+                    "Description": "手工製作合掌屋造型陶瓷擴香石，附檜木精油，可放在書桌或車內散發淡淡森林香氣。",
+                    "actual price": "2,400",
+                    "Status": ""
+                },
+                {
+                    "Name": "名古屋限定抹茶夾心餅乾",
+                    "Location": "名古屋市區",
+                    "Category": "點心",
+                    "Image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=80",
+                    "Description": "使用西尾抹茶粉製作的酥脆餅乾夾心，甜度適中帶茶香，榮站與名古屋車站皆可買到。",
+                    "actual price": "1,296",
+                    "Status": "Purchased"
+                },
+                {
+                    "Name": "吉卜力公園大倉庫限定帆布托特包",
+                    "Location": "愛・地球博紀念公園",
+                    "Category": "紀念品",
+                    "Image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=500&q=80",
+                    "Description": "厚磅棉帆布托特包，附內袋與暗扣，容量可放水壺、折疊傘與相機，日常通勤也很百搭。",
+                    "actual price": "3,850",
+                    "Status": ""
+                }
+            ];
+            state.shopProducts.forEach(item => {
+                const name = getProductName(item);
+                const status = (item['Status'] || '').toString().trim().toLowerCase();
+                if (status === 'purchased') state.shopPurchased[name] = true;
+            });
+        }
+
         // Helpers
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toastMsg');
+            if (!el) return;
+            el.innerText = msg;
+            el.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.add('hidden');
+            }, 2200);
+        }
+
         function formatMoney(n) { return Math.round(n).toLocaleString('en-US'); }
         function generateId() { return Date.now().toString(36) + Math.random().toString(36).substr(2); }
         function escapeStr(str) { return (str || '').replace(/'/g, "\\'").replace(/"/g, '"'); }
@@ -583,6 +738,44 @@
             localStorage.setItem('seoul2026_cache', JSON.stringify(cache));
         }
 
+        function getNextDateStr(lastDateStr) {
+            if (!lastDateStr || !lastDateStr.includes('/')) return '06/30';
+            const [m, d] = lastDateStr.split('/').map(Number);
+            const dt = new Date(2026, m - 1, d + 1);
+            const mm = String(dt.getMonth() + 1).padStart(2, '0');
+            const dd = String(dt.getDate()).padStart(2, '0');
+            return `${mm}/${dd}`;
+        }
+
+        function openAddDayModal() {
+            const nextNum = state.itinerary.length + 1;
+            const lastDay = state.itinerary[state.itinerary.length - 1];
+            const nextDate = lastDay ? getNextDateStr(lastDay.date) : '06/24';
+            
+            document.getElementById('newDayNameInput').value = `Day ${nextNum}`;
+            document.getElementById('newDayDateInput').value = nextDate;
+            document.getElementById('addDayModal').classList.remove('hidden');
+        }
+
+        function confirmAddDay() {
+            const dayName = document.getElementById('newDayNameInput').value.trim();
+            const dayDate = normalizeDate(document.getElementById('newDayDateInput').value.trim());
+            if (!dayName) return showToast('⚠️ 請輸入天數名稱（例如 Day 7）');
+
+            const existIdx = state.itinerary.findIndex(d => d.day.toLowerCase() === dayName.toLowerCase());
+            if (existIdx !== -1) {
+                state.activeDay = existIdx;
+            } else {
+                state.itinerary.push({ day: dayName, date: dayDate, events: [] });
+                state.activeDay = state.itinerary.length - 1;
+            }
+
+            document.getElementById('addDayModal').classList.add('hidden');
+            saveCache();
+            render();
+            showToast(`🌱 已新增 ${dayName}`);
+        }
+
         // --- Core Functions ---
         function toggleWalletMode() {
             state.walletMode = state.walletMode === 'record' ? 'details' : 'record';
@@ -623,8 +816,9 @@
 
         function submitExpense() {
             const amt = Math.round(parseFloat(document.getElementById('exAmt').value)) || 0;
-            if(!amt) return alert('請輸入金額');
+            if(!amt) return showToast('⚠️ 請輸入金額');
             
+            const isEdit = !!state.editingId;
             const item = {
                 id: state.editingId || generateId(),
                 date: document.getElementById('exDate').value,
@@ -643,7 +837,7 @@
                 }
             };
             
-            if(state.editingId) {
+            if(isEdit) {
                 const idx = state.expenses.findIndex(e => e.id === state.editingId);
                 if(idx !== -1) state.expenses[idx] = item;
                 state.editingId = null;
@@ -651,10 +845,10 @@
                 state.expenses.push(item);
             }
             
-            syncData('expense', state.editingId ? 'update' : 'add', { item: item });
+            syncData('expense', isEdit ? 'update' : 'add', { item: item });
             saveCache();
             render();
-            alert('已儲存');
+            showToast('✅ 記帳已儲存');
         }
 
         function deleteExpense(id) {
@@ -676,7 +870,13 @@
             render();
         }
 
-        function openDepositModal() { document.getElementById('depositModal').classList.remove('hidden'); }
+        function openDepositModal() {
+            const depSelect = document.getElementById('depDate');
+            if (depSelect) {
+                depSelect.innerHTML = state.itinerary.map(d => `<option value="${d.date}">${d.date} (${d.day})</option>`).join('');
+            }
+            document.getElementById('depositModal').classList.remove('hidden'); 
+        }
 
         function setDepositSource(src) {
             document.getElementById('depositSource').value = src;
@@ -691,7 +891,7 @@
             const src = document.getElementById('depositSource').value;
             const date = document.getElementById('depDate').value;
             
-            if(!amt || !src) return alert('請填寫完整');
+            if(!amt || !src) return showToast('⚠️ 請選擇出資人並輸入金額');
             
             const item = {
                 id: generateId(), date: date, cat: '公費入金', amount: amt, currency: 'JPY', 
@@ -703,6 +903,7 @@
             saveCache();
             document.getElementById('depositModal').classList.add('hidden');
             render();
+            showToast('💰 公費入金已記錄');
         }
 
         function openCalc() { document.getElementById('calcModal').classList.remove('hidden'); calcClear(); }
@@ -752,6 +953,7 @@
             saveCache();
             render();
             if(evt) syncData('itinerary', 'update', { dayIdx: state.activeDay, event: evt });
+            showToast('✅ 行程已儲存');
         }
 
         function addEvent() {
@@ -787,8 +989,10 @@
              document.getElementById('deleteModal').classList.add('hidden');
              saveCache();
              render();
+             showToast('🗑️ 已刪除項目');
         }
 
+        // --- 必買商品篩選與詳情視窗控制 ---
         function setupShopTabs() {
             const locContainer = document.getElementById('shopLocationSelect');
             const catContainer = document.getElementById('shopCategorySelect');
@@ -833,7 +1037,86 @@
             render();
         }
 
-        // --- Shop Form Modal (Add & Edit) ---
+        // 開啟必買商品完整詳情彈出視窗
+        function openShopDetailModal(name) {
+            if (!name) return;
+            const item = state.shopProducts.find(p => getProductName(p) === name);
+            if (!item) return;
+
+            state.viewingShopName = name;
+            const desc = item['Description'] || item['描述'] || '';
+            const loc = (item['Location'] || item['地點'] || '未分類').trim();
+            const cat = (item['Category'] || item['類別'] || '未分類').trim();
+            const actualPrice = item['actual price'] || item['實際價格'] || item['Actual Price'] || '';
+            const imageRaw = item['Image'] || item['image'] || item['圖片'] || '';
+            const gid = getGoogleDriveId(imageRaw);
+            const isPurchased = state.shopPurchased[name] === true;
+            const safeName = name.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+
+            let imgHtml = `<div class="w-full h-56 bg-sage-pale flex flex-col items-center justify-center text-xs text-text-sub gap-2"><i class="fa-solid fa-image text-2xl opacity-50"></i><span>尚無商品圖片</span></div>`;
+            if (gid) {
+                imgHtml = `<div class="w-full aspect-square max-h-64 bg-sage-pale relative overflow-hidden"><img src="https://lh3.googleusercontent.com/d/${gid}=s800" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/EDF2EA/4A7C59?text=No+Image'"></div>`;
+            } else if (imageRaw) {
+                imgHtml = `<div class="w-full aspect-square max-h-64 bg-sage-pale relative overflow-hidden"><img src="${imageRaw}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/EDF2EA/4A7C59?text=No+Image'"></div>`;
+            }
+
+            const container = document.getElementById('shopDetailContent');
+            if (!container) return;
+
+            container.innerHTML = `
+                ${imgHtml}
+                <div class="p-5 space-y-4">
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-2">
+                            <span class="bg-sage-pale text-sage-dark text-xs font-bold px-2.5 py-1 rounded-full border border-[#D4CEBD]">📍 ${loc}</span>
+                            <span class="bg-sage-light text-sage-dark text-xs font-bold px-2.5 py-1 rounded-full">🏷️ ${cat}</span>
+                            ${isPurchased ? `<span class="bg-sage-dark text-[#FFFDF7] text-xs font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-check mr-1"></i>已購買</span>` : ''}
+                        </div>
+                        <h3 class="text-xl font-black text-text-main leading-snug break-words">${name}</h3>
+                    </div>
+
+                    ${actualPrice ? `
+                    <div class="bg-red-50/80 border-2 border-red-100 rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
+                        <span class="text-xs font-bold text-text-sub">預估 / 實際價格</span>
+                        <span class="text-base font-black text-func-red font-mono">¥${actualPrice}</span>
+                    </div>` : ''}
+
+                    <div class="bg-sage-pale/70 border-2 border-dashed border-[#D4CEBD] rounded-2xl p-3.5">
+                        <div class="text-[11px] font-bold text-sage-dark mb-1">📝 商品說明與備註</div>
+                        <p class="text-sm text-text-main whitespace-pre-wrap break-words leading-relaxed">${desc || '目前尚未填寫詳細描述'}</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <button type="button" onclick="window.toggleShopFromDetail('${safeName}')" class="py-2.5 px-3 rounded-full text-xs font-bold border-2 transition active:scale-95 flex items-center justify-center gap-1.5 ${isPurchased ? 'bg-[#F2EFE6] text-text-sub border-[#D4CEBD]' : 'bg-sage-light text-sage-dark border-sage-main'}">
+                            <i class="fa-solid ${isPurchased ? 'fa-rotate-left' : 'fa-check'}"></i>
+                            ${isPurchased ? '標記為未買' : '標記已購買'}
+                        </button>
+                        <button type="button" onclick="window.closeShopDetailModal(); window.openShopFormModal('edit', '${safeName}')" class="py-2.5 px-3 rounded-full text-xs font-bold btn-primary flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-pen"></i> 編輯商品
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('shopDetailModal').classList.remove('hidden');
+        }
+
+        function closeShopDetailModal() {
+            state.viewingShopName = null;
+            document.getElementById('shopDetailModal').classList.add('hidden');
+        }
+
+        function toggleShopFromDetail(name) {
+            const newState = !state.shopPurchased[name];
+            state.shopPurchased[name] = newState;
+            saveCache();
+            syncShopUpdate(name, { status: newState ? 'Purchased' : '' });
+            render();
+            openShopDetailModal(name);
+            showToast(newState ? '✅ 已標記為購買完成' : '↩️ 已恢復為未購買');
+        }
+
+        // 開啟新增 / 編輯商品表單
         function openShopFormModal(mode = 'add', itemName = null) {
             const locSelect = document.getElementById('newShopLoc');
             const catSelect = document.getElementById('newShopCat');
@@ -864,8 +1147,6 @@
             statusTxt.innerText = '';
             document.getElementById('customShopLoc').classList.add('hidden');
             document.getElementById('customShopCat').classList.add('hidden');
-            
-            // 💡 清空 input file 以解決重複選擇同一張照片不觸發 onchange 的問題
             document.getElementById('shopImageUpload').value = '';
 
             if (mode === 'edit' && itemName) {
@@ -974,7 +1255,7 @@
                         statusTxt.classList.replace('text-ac-blue', 'text-func-red');
                     })
                     .finally(() => {
-                        event.target.value = ''; // 確保清除狀態
+                        event.target.value = '';
                     });
                 };
                 img.src = e.target.result;
@@ -984,7 +1265,7 @@
 
         function submitShopItem() {
             const name = document.getElementById('newShopName').value.trim();
-            if (!name) return alert('商品名稱為必填項目！');
+            if (!name) return showToast('⚠️ 商品名稱為必填項目！');
 
             let loc = document.getElementById('newShopLoc').value;
             if (loc === '__NEW__') loc = document.getElementById('customShopLoc').value.trim();
@@ -1012,6 +1293,7 @@
                     }
                 }
                 syncShopUpdate(oldName, { name: name, location: loc, category: cat, image: img, description: desc, actualPrice: price });
+                showToast('📝 已更新商品資訊');
             } else {
                 state.shopPurchased[name] = false;
                 const existingIndex = state.shopProducts.findIndex(p => getProductName(p) === name);
@@ -1019,6 +1301,7 @@
                 else state.shopProducts.unshift(newItem); 
                 
                 syncShopAdd(name, loc, cat, img, desc, price);
+                showToast('🛍️ 已新增必買商品');
             }
 
             saveCache();
@@ -1086,15 +1369,15 @@
             
             const total = Object.values(data).reduce((a, b) => a + b, 0);
             if (total === 0) {
-                ctx.fillStyle = '#827A90';
+                ctx.fillStyle = '#7D7567';
                 ctx.font = '13px "Zen Maru Gothic"';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText('此條件下無消費數據 🪻', rect.width / 2, rect.height / 2);
+                ctx.fillText('此條件下無消費數據 🍃', rect.width / 2, rect.height / 2);
                 return;
             }
             
-            const colors = { '餐飲': '#C99494', '購物': '#D6CAAA', '門票': '#94A4C2', '交通': '#A79EB7', '住宿': '#7A6E8C', '其他': '#9C897B' };
+            const colors = { '餐飲': '#D97862', '購物': '#E8B954', '門票': '#6FA3C7', '交通': '#78A57E', '住宿': '#4A7C59', '其他': '#9C7A5B' };
             
             let startAngle = -Math.PI / 2;
             const centerX = rect.width / 3;
@@ -1105,7 +1388,7 @@
                 if (val === 0) continue;
                 const sliceAngle = (val / total) * 2 * Math.PI;
                 ctx.beginPath(); ctx.moveTo(centerX, centerY); ctx.arc(centerX, centerY, radius, startAngle, startAngle + sliceAngle); ctx.closePath();
-                ctx.fillStyle = colors[cat] || '#B0A9BD'; ctx.fill();
+                ctx.fillStyle = colors[cat] || '#A39E8E'; ctx.fill();
                 startAngle += sliceAngle;
             }
             
@@ -1115,8 +1398,8 @@
             for (const [cat, val] of Object.entries(data)) {
                 if (val === 0) continue;
                 const percent = Math.round((val / total) * 100);
-                ctx.fillStyle = colors[cat] || '#B0A9BD'; ctx.fillRect(rect.width - 120, legendY - 5, 10, 10);
-                ctx.fillStyle = '#433E4A'; ctx.fillText(`${cat} ${percent}%`, rect.width - 105, legendY);
+                ctx.fillStyle = colors[cat] || '#A39E8E'; ctx.fillRect(rect.width - 120, legendY - 5, 10, 10);
+                ctx.fillStyle = '#3B362E'; ctx.fillText(`${cat} ${percent}%`, rect.width - 105, legendY);
                 legendY += 18;
             }
         }
@@ -1215,7 +1498,7 @@
             }
 
             const dot = document.getElementById('syncDot'); const txt = document.getElementById('syncText');
-            if(dot) dot.className = 'w-2 h-2 rounded-full bg-btn-yellow animate-pulse'; if(txt) txt.innerText = '傳送中...';
+            if(dot) dot.className = 'w-2 h-2 rounded-full bg-func-yellow animate-pulse'; if(txt) txt.innerText = '傳送中...';
 
             return fetch(targetUrl, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(payload) })
             .then(() => {
@@ -1226,7 +1509,7 @@
 
         function loadAllData() {
             const btn = document.getElementById('syncText'); const dot = document.getElementById('syncDot');
-            if(btn) btn.innerText = '讀取中...'; if(dot) dot.className = 'w-2 h-2 rounded-full bg-btn-yellow animate-pulse';
+            if(btn) btn.innerText = '讀取中...'; if(dot) dot.className = 'w-2 h-2 rounded-full bg-func-yellow animate-pulse';
             
             const p1 = fetch(ITINERARY_API_URL + '?t=' + Date.now()).then(r => r.ok ? r.json() : []);
             const p2 = fetch(WALLET_API_URL + '?t=' + Date.now()).then(r => r.ok ? r.json() : []);
@@ -1237,24 +1520,58 @@
             Promise.all([p1, p2])
                 .then(([itinData, walletData]) => {
                     if (Array.isArray(itinData)) {
-                        const newItinerary = [
-                            { day: 'Day 1', date: '06/24', events: [] }, { day: 'Day 2', date: '06/25', events: [] }, { day: 'Day 3', date: '06/26', events: [] },
-                            { day: 'Day 4', date: '06/27', events: [] }, { day: 'Day 5', date: '06/28', events: [] }, { day: 'Day 6', date: '06/29', events: [] }, { day: 'Day 7', date: '06/30', events: [] }
+                        const baseDays = [
+                            { day: 'Day 1', date: '06/24', events: [] }, 
+                            { day: 'Day 2', date: '06/25', events: [] }, 
+                            { day: 'Day 3', date: '06/26', events: [] },
+                            { day: 'Day 4', date: '06/27', events: [] }, 
+                            { day: 'Day 5', date: '06/28', events: [] }, 
+                            { day: 'Day 6', date: '06/29', events: [] }
                         ];
-                        itinData.forEach((row, rowIndex) => {
-                            let targetDayStr = row.day || row.sheetName; 
-                            if (!targetDayStr) return;
-                            const dayIdx = (parseInt(targetDayStr.toString().replace(/\D/g,'')) || 1) - 1;
-                            if (newItinerary[dayIdx]) {
-                                let cleanId = row.id ? row.id.toString().replace(/^'/, '') : 'evt_' + Date.now() + '_' + rowIndex;
-                                newItinerary[dayIdx].events.push({
-                                    sheetName: row.sheetName, id: cleanId, time: row.time ? row.time.toString() : '', title: row.title || '', 
-                                    transport: row.transport || '', food: row.food || '', cost: row.cost || '', link: row.link || '', note: row.note || ''
-                                });
-                                if (row.date) newItinerary[dayIdx].date = normalizeDate(row.date);
+
+                        state.itinerary.forEach(existingDay => {
+                            if (!baseDays.some(b => b.day.toLowerCase() === existingDay.day.toLowerCase())) {
+                                baseDays.push({ day: existingDay.day, date: existingDay.date, events: [] });
                             }
                         });
-                        state.itinerary = newItinerary;
+
+                        itinData.forEach((row, rowIndex) => {
+                            let targetDayStr = (row.day || row.sheetName || '').toString().trim(); 
+                            if (!targetDayStr) return;
+
+                            const dayNumMatch = targetDayStr.match(/\d+/);
+                            const dayNum = dayNumMatch ? parseInt(dayNumMatch[0], 10) : null;
+                            const normalizedDayLabel = dayNum ? `Day ${dayNum}` : targetDayStr;
+
+                            let dayObj = baseDays.find(d => d.day.toLowerCase() === normalizedDayLabel.toLowerCase());
+                            if (!dayObj) {
+                                const inferredDate = row.date ? normalizeDate(row.date) : getNextDateStr(baseDays[baseDays.length - 1]?.date);
+                                dayObj = { day: normalizedDayLabel, date: inferredDate, events: [] };
+                                baseDays.push(dayObj);
+                            }
+
+                            let cleanId = row.id ? row.id.toString().replace(/^'/, '') : 'evt_' + Date.now() + '_' + rowIndex;
+                            dayObj.events.push({
+                                sheetName: row.sheetName || normalizedDayLabel, 
+                                id: cleanId, 
+                                time: row.time ? row.time.toString() : '', 
+                                title: row.title || '', 
+                                transport: row.transport || '', 
+                                food: row.food || '', 
+                                cost: row.cost || '', 
+                                link: row.link || '', 
+                                note: row.note || ''
+                            });
+                            if (row.date) dayObj.date = normalizeDate(row.date);
+                        });
+
+                        baseDays.sort((a, b) => {
+                            const numA = parseInt(a.day.replace(/\D/g, ''), 10) || 999;
+                            const numB = parseInt(b.day.replace(/\D/g, ''), 10) || 999;
+                            return numA - numB;
+                        });
+
+                        state.itinerary = baseDays;
                     }
                     if (Array.isArray(walletData)) {
                         state.expenses = walletData.map(item => {
@@ -1273,10 +1590,10 @@
                 })
                 .catch(err => {
                     console.error("Load Error", err);
-                    if(btn) btn.innerText = '讀取失敗'; if(dot) dot.className = 'w-2 h-2 rounded-full bg-func-red';
+                    if(btn) btn.innerText = '已就緒'; if(dot) dot.className = 'w-2 h-2 rounded-full bg-sage-main';
                 }).finally(() => { render(); });
                 
-            setTimeout(() => { if(btn && btn.innerText === '讀取中...') { btn.innerText = '連線逾時'; if(dot) dot.className = 'w-2 h-2 rounded-full bg-gray-400'; } }, 10000);
+            setTimeout(() => { if(btn && btn.innerText === '讀取中...') { btn.innerText = '已就緒'; if(dot) dot.className = 'w-2 h-2 rounded-full bg-sage-main'; } }, 5000);
         }
 
         function loadChecklistData() {
@@ -1310,24 +1627,32 @@
             if (typeof Papa === 'undefined') return;
             Papa.parse(SHOP_CSV_URL, { download: true, header: true, skipEmptyLines: true,
                 complete: function(results) {
-                    state.shopProducts = results.data.filter(item => { const name = getProductName(item); return name && name.trim() !== ''; });
-                    state.shopProducts.forEach(item => {
-                        const name = getProductName(item);
-                        const status = (item['Status'] || item['狀態'] || '').toString().trim().toLowerCase();
-                        if (status === 'purchased' || status === 'v' || status === 'true' || status === '已購買') state.shopPurchased[name] = true;
-                    });
-                    saveCache(); if(state.activeTab === 'shop') render();
+                    const rows = results.data.filter(item => { const name = getProductName(item); return name && name.trim() !== ''; });
+                    if (rows.length > 0) {
+                        state.shopProducts = rows;
+                        state.shopProducts.forEach(item => {
+                            const name = getProductName(item);
+                            const status = (item['Status'] || item['狀態'] || '').toString().trim().toLowerCase();
+                            if (status === 'purchased' || status === 'v' || status === 'true' || status === '已購買') state.shopPurchased[name] = true;
+                        });
+                        saveCache();
+                    }
+                    if(state.activeTab === 'shop') render();
                 }
             });
         }
 
         // --- Render Functions ---
         function renderPlan(c) {
+             if (state.activeDay >= state.itinerary.length) state.activeDay = 0;
              const day = state.itinerary[state.activeDay] || state.itinerary[0];
              if (!day) return;
              day.events.sort((a, b) => { if (!a.time) return -1; if (!b.time) return 1; return a.time.localeCompare(b.time); });
              
-            let html = `<div class="mb-5 fade-in flex justify-between items-end"><div class="flex items-center gap-2"><h2 class="text-3xl font-black text-text-main font-title">${day.date} ${day.day}</h2></div><button type="button" onclick="window.addEvent()" class="text-xs btn-accent px-4 py-2 rounded-full font-bold transition"><i class="fa-solid fa-plus mr-1"></i>新增</button></div><div class="space-y-4 fade-in pb-20">`;
+            let html = `<div class="mb-5 fade-in flex justify-between items-end"><div class="flex items-center gap-2"><h2 class="text-3xl font-black text-text-main font-title">${day.date} ${day.day}</h2></div><button type="button" onclick="window.addEvent()" class="text-xs btn-accent px-4 py-2 rounded-full font-bold transition"><i class="fa-solid fa-plus mr-1"></i>新增行程</button></div><div class="space-y-4 fade-in pb-20">`;
+            if (day.events.length === 0) {
+                html += `<div class="text-center text-text-sub py-10 border-2 border-dashed border-[#D4CEBD] rounded-3xl bg-[#FFFDF7]/60 text-sm font-bold">🍃 這天還沒有安排行程，點擊右上角「新增行程」吧！</div>`;
+            }
             day.events.forEach((evt) => {
                 const isExp = state.expandedEvents.includes(evt.id); const isEditing = state.editingEventId === evt.id;
                 let displayTime = evt.time || '未定';
@@ -1346,12 +1671,12 @@
                     }
                 }
 
-                html += `<div class="ac-card ${isExp?'expanded':''} relative"><div class="p-4 flex items-center gap-3 cursor-pointer" onclick="window.toggleEvent('${evt.id}')"><div class="flex-1 min-w-0"><div class="flex items-center gap-2 mb-1"><span class="bg-sage-pale text-text-sub text-xs font-bold px-2 py-0.5 rounded-full">${displayTime}</span></div><h3 class="font-bold text-text-main text-lg break-words whitespace-pre-wrap leading-tight">${evt.title}</h3>${evt.transport ? `<div class="text-xs text-text-sub mt-1 break-words">${evt.transport}</div>` : ''}</div><div class="text-[#D8D4E1]"><i class="fa-solid fa-angle-down transition-transform ${isExp?'rotate-180':''}"></i></div></div><div class="plan-detail ${isExp?'expanded':''}"><div class="px-5 pb-5 space-y-4 pt-2">`;
+                html += `<div class="ac-card ${isExp?'expanded':''} relative"><div class="p-4 flex items-center gap-3 cursor-pointer" onclick="window.toggleEvent('${evt.id}')"><div class="flex-1 min-w-0"><div class="flex items-center gap-2 mb-1"><span class="bg-sage-light text-sage-dark text-xs font-bold px-2.5 py-0.5 rounded-full">${displayTime}</span></div><h3 class="font-bold text-text-main text-lg break-words whitespace-pre-wrap leading-tight">${evt.title}</h3>${evt.transport ? `<div class="text-xs text-text-sub mt-1 break-words">${evt.transport}</div>` : ''}</div><div class="text-[#A39E8E]"><i class="fa-solid fa-angle-down transition-transform ${isExp?'rotate-180':''}"></i></div></div><div class="plan-detail ${isExp?'expanded':''}"><div class="px-5 pb-5 space-y-4 pt-2">`;
 
                 if (isEditing) {
-                    html += `<div class="grid grid-cols-2 gap-3"><div><label class="text-[10px] font-bold text-text-sub">時間</label><input class="ac-input px-2" type="text" value="${evt.time}" placeholder="例如: 09:00 - 10:30" onchange="window.updateVal('${evt.id}','time',this.value)"></div><div><label class="text-[10px] font-bold text-text-sub">費用</label><input class="ac-input px-2" type="text" value="${evt.cost}" placeholder="費用" onchange="window.updateVal('${evt.id}','cost',this.value)"></div></div><textarea class="ac-textarea font-bold" rows="2" placeholder="請輸入行程標題" onchange="window.updateVal('${evt.id}','title',this.value)">${evt.title}</textarea><textarea class="ac-textarea mt-2 resize-y" rows="2" placeholder="請輸入交通方式 (可換行)" onchange="window.updateVal('${evt.id}','transport',this.value)">${evt.transport}</textarea><textarea class="ac-textarea mt-2 resize-y" rows="2" placeholder="請輸入餐飲資訊 (可換行)" onchange="window.updateVal('${evt.id}','food',this.value)">${evt.food || ''}</textarea><textarea class="ac-textarea mt-2 resize-y text-func-blue" rows="2" placeholder="網址 (空一格自訂名稱，多個連結請換行)" onchange="window.updateVal('${evt.id}','link',this.value)">${evt.link || ''}</textarea><textarea class="ac-input mt-2" rows="3" placeholder="請輸入備註..." onchange="window.updateVal('${evt.id}','note',this.value)">${evt.note}</textarea><div class="flex justify-between pt-2"><button type="button" onclick="window.askDelete('${evt.id}')" class="px-4 py-2 text-xs bg-sage-pale text-func-red rounded-full font-bold">刪除</button><button type="button" onclick="window.saveAndClose('${evt.id}')" class="px-8 py-2 text-sm btn-primary rounded-full font-bold active:scale-95">儲存</button></div>`;
+                    html += `<div class="grid grid-cols-2 gap-3"><div><label class="text-[10px] font-bold text-text-sub">時間</label><input class="ac-input px-2" type="text" value="${evt.time}" placeholder="例如: 09:00 - 10:30" onchange="window.updateVal('${evt.id}','time',this.value)"></div><div><label class="text-[10px] font-bold text-text-sub">費用</label><input class="ac-input px-2" type="text" value="${evt.cost}" placeholder="費用" onchange="window.updateVal('${evt.id}','cost',this.value)"></div></div><textarea class="ac-textarea font-bold" rows="2" placeholder="請輸入行程標題" onchange="window.updateVal('${evt.id}','title',this.value)">${evt.title}</textarea><textarea class="ac-textarea mt-2 resize-y" rows="2" placeholder="請輸入交通方式 (可換行)" onchange="window.updateVal('${evt.id}','transport',this.value)">${evt.transport}</textarea><textarea class="ac-textarea mt-2 resize-y" rows="2" placeholder="請輸入餐飲資訊 (可換行)" onchange="window.updateVal('${evt.id}','food',this.value)">${evt.food || ''}</textarea><textarea class="ac-textarea mt-2 resize-y text-func-blue" rows="2" placeholder="網址 (空一格自訂名稱，多個連結請換行)" onchange="window.updateVal('${evt.id}','link',this.value)">${evt.link || ''}</textarea><textarea class="ac-input mt-2" rows="3" placeholder="請輸入備註..." onchange="window.updateVal('${evt.id}','note',this.value)">${evt.note}</textarea><div class="flex justify-between pt-2"><button type="button" onclick="window.askDelete('${evt.id}')" class="px-4 py-2 text-xs bg-red-50 text-func-red rounded-full font-bold">刪除</button><button type="button" onclick="window.saveAndClose('${evt.id}')" class="px-8 py-2 text-sm btn-primary rounded-full font-bold active:scale-95">儲存</button></div>`;
                 } else {
-                    html += `<div class="space-y-2 text-text-main"><div class="flex gap-2 text-sm"><span class="text-sage-dark font-bold min-w-[3rem]">費用</span><span>${evt.cost || '--'}</span></div><div class="flex gap-2 text-sm"><span class="text-sage-dark font-bold min-w-[3rem]">交通</span><span class="break-words whitespace-pre-wrap flex-1">${evt.transport || '--'}</span></div><div class="flex gap-2 text-sm"><span class="text-sage-dark font-bold min-w-[3rem]">餐飲</span><span class="break-words whitespace-pre-wrap flex-1">${evt.food || '--'}</span></div>${linksHtml}<div class="flex gap-2 text-sm"><span class="text-sage-dark font-bold min-w-[3rem]">備註</span><span class="whitespace-pre-wrap break-words flex-1 bg-sage-pale p-2 rounded-xl text-text-sub">${evt.note || '無'}</span></div></div><div class="flex justify-end pt-2"><button type="button" onclick="window.startEdit('${evt.id}')" class="w-10 h-10 rounded-full bg-sage-light text-sage-dark shadow-sm flex items-center justify-center hover:scale-110 transition border border-sage-dark"><i class="fa-solid fa-pen"></i></button></div>`;
+                    html += `<div class="space-y-2 text-text-main"><div class="flex gap-2 text-sm"><span class="text-sage-dark font-bold min-w-[3rem]">費用</span><span>${evt.cost || '--'}</span></div><div class="flex gap-2 text-sm"><span class="text-sage-dark font-bold min-w-[3rem]">交通</span><span class="break-words whitespace-pre-wrap flex-1">${evt.transport || '--'}</span></div><div class="flex gap-2 text-sm"><span class="text-sage-dark font-bold min-w-[3rem]">餐飲</span><span class="break-words whitespace-pre-wrap flex-1">${evt.food || '--'}</span></div>${linksHtml}<div class="flex gap-2 text-sm"><span class="text-sage-dark font-bold min-w-[3rem]">備註</span><span class="whitespace-pre-wrap break-words flex-1 bg-sage-pale p-2.5 rounded-xl text-text-sub">${evt.note || '無'}</span></div></div><div class="flex justify-end pt-2"><button type="button" onclick="window.startEdit('${evt.id}')" class="w-10 h-10 rounded-full bg-sage-light text-sage-dark shadow-sm flex items-center justify-center hover:scale-110 transition border-2 border-sage-main"><i class="fa-solid fa-pen"></i></button></div>`;
                 }
                 html += `</div></div></div>`;
             });
@@ -1359,7 +1684,8 @@
         }
 
         function renderWalletRecord(c) {
-            const defaultDate = state.itinerary[state.activeDay].date;
+            const currentDayObj = state.itinerary[state.activeDay] || state.itinerary[0];
+            const defaultDate = currentDayObj ? currentDayObj.date : '06/24';
             
             let splitValue = '平均分攤';
             if(state.editingId) {
@@ -1367,13 +1693,17 @@
                 if (item && item.split) splitValue = item.split;
             }
 
-            let h1 = `<div class="ac-card p-6 relative bg-white fade-in"><h3 class="text-base font-black text-sage-dark mb-4 flex justify-between items-center"><span>${state.editingId ? '✏️ 編輯記帳' : '📝 新增消費'}</span>${state.editingId ? `<button type="button" onclick="window.cancelEdit()" class="text-text-sub hover:text-func-red"><i class="fa-solid fa-xmark"></i></button>` : ''}</h3><div class="space-y-4"><div class="grid grid-cols-2 gap-3"><div class="select-wrapper col-span-2"><label class="text-xs font-bold text-text-sub ml-2">消費日期</label><select id="exDate" class="ac-select"><option value="06/24" ${defaultDate==='06/24'?'selected':''}>06/24 (Day 1)</option><option value="06/25" ${defaultDate==='06/25'?'selected':''}>06/25 (Day 2)</option><option value="06/26" ${defaultDate==='06/26'?'selected':''}>06/26 (Day 3)</option><option value="06/27" ${defaultDate==='06/27'?'selected':''}>06/27 (Day 4)</option><option value="06/28" ${defaultDate==='06/28'?'selected':''}>06/28 (Day 5)</option><option value="06/29" ${defaultDate==='06/29'?'selected':''}>06/29 (Day 6)</option><option value="06/30" ${defaultDate==='06/30'?'selected':''}>06/30 (Day 7)</option></select></div><div class="select-wrapper"><select id="exPayer" class="ac-select"><option value="公費支付" selected>公費支付</option>${staticData.payers.filter(p=>p!=='公費支付').map(p=>`<option>${p}</option>`).join('')}</select></div><div class="select-wrapper"><select id="exMethod" class="ac-select"><option value="現金" selected>現金</option>${staticData.paymentMethods.filter(m=>m!=='現金').map(m=>`<option>${m}</option>`).join('')}</select></div></div>`;
-            let h2 = `<div class="relative"><div class="flex items-center gap-2 border-b-2 border-[#D8D4E1] pb-1 focus-within:border-sage-dark transition"><button type="button" onclick="window.toggleCurrency()" id="currBtn" class="flex-shrink-0 w-12 text-sm font-bold text-text-sub px-2 py-1 hover:text-sage-dark transition border-r-2 border-[#EBE9F0]">${state.expenseCurrency==='JPY'?'¥':'NT$'}</button><input type="number" id="exAmt" placeholder="0" class="flex-1 min-w-0 text-xl font-bold text-right outline-none bg-transparent" oninput="window.autoCalcSplit('total')"><button type="button" onclick="window.openCalc()" class="flex-shrink-0 w-10 text-text-sub hover:text-sage-dark p-2"><i class="fa-solid fa-calculator text-lg"></i></button></div></div><div class="select-wrapper"><select id="exSplit" class="ac-select" onchange="window.toggleUneven(this.value)">
+            const dateOptionsHtml = state.itinerary.map(d => 
+                `<option value="${d.date}" ${defaultDate===d.date?'selected':''}>${d.date} (${d.day})</option>`
+            ).join('');
+
+            let h1 = `<div class="ac-card p-6 relative bg-[#FFFDF7] fade-in"><h3 class="text-base font-black text-sage-dark mb-4 flex justify-between items-center"><span>${state.editingId ? '✏️ 編輯記帳' : '📝 新增消費'}</span>${state.editingId ? `<button type="button" onclick="window.cancelEdit()" class="text-text-sub hover:text-func-red"><i class="fa-solid fa-xmark"></i></button>` : ''}</h3><div class="space-y-4"><div class="grid grid-cols-2 gap-3"><div class="select-wrapper col-span-2"><label class="text-xs font-bold text-text-sub ml-2">消費日期</label><select id="exDate" class="ac-select">${dateOptionsHtml}</select></div><div class="select-wrapper"><select id="exPayer" class="ac-select"><option value="公費支付" selected>公費支付</option>${staticData.payers.filter(p=>p!=='公費支付').map(p=>`<option>${p}</option>`).join('')}</select></div><div class="select-wrapper"><select id="exMethod" class="ac-select"><option value="現金" selected>現金</option>${staticData.paymentMethods.filter(m=>m!=='現金').map(m=>`<option>${m}</option>`).join('')}</select></div></div>`;
+            let h2 = `<div class="relative"><div class="flex items-center gap-2 border-b-2 border-[#D4CEBD] pb-1 focus-within:border-sage-dark transition"><button type="button" onclick="window.toggleCurrency()" id="currBtn" class="flex-shrink-0 w-12 text-sm font-bold text-text-sub px-2 py-1 hover:text-sage-dark transition border-r-2 border-[#EDF2EA]">${state.expenseCurrency==='JPY'?'¥':'NT$'}</button><input type="number" id="exAmt" placeholder="0" class="flex-1 min-w-0 text-xl font-bold text-right outline-none bg-transparent" oninput="window.autoCalcSplit('total')"><button type="button" onclick="window.openCalc()" class="flex-shrink-0 w-10 text-text-sub hover:text-sage-dark p-2"><i class="fa-solid fa-calculator text-lg"></i></button></div></div><div class="select-wrapper"><select id="exSplit" class="ac-select" onchange="window.toggleUneven(this.value)">
                 <option value="平均分攤" ${splitValue==='平均分攤'?'selected':''}>平均分攤</option>
                 <option value="不平均分攤" ${splitValue==='不平均分攤'?'selected':''}>不平均分攤</option>
                 <option value="全額自付" ${splitValue==='全額自付'?'selected':''}>全額自付</option>
-            </select></div><div id="unevenBox" class="hidden grid grid-cols-2 gap-3 bg-sage-pale p-3 rounded-3xl border-2 border-dashed border-[#D8D4E1]"><div><label class="text-xs font-bold text-text-sub mb-1 pl-1">🦁 Andy</label><input type="number" id="spAndy" class="w-full bg-white rounded-full p-2 text-sm text-center border-2 border-[#D8D4E1] font-bold outline-none focus:border-ac-blue" oninput="window.autoCalcSplit('andy')"></div><div><label class="text-xs font-bold text-text-sub mb-1 pl-1">🐱 Lynn</label><input type="number" id="spLynn" class="w-full bg-white rounded-full p-2 text-sm text-center border-2 border-[#D8D4E1] font-bold outline-none focus:border-func-red" oninput="window.autoCalcSplit('lynn')"></div></div>`;
-            let h3 = `<div class="grid grid-cols-12 gap-3"><div class="select-wrapper col-span-7"><select id="exCat" class="ac-select"><option value="餐飲" selected>餐飲</option>${staticData.categories.filter(c=>c!=='餐飲').map(c=>`<option>${c}</option>`).join('')}</select></div><div class="col-span-5 relative"><input type="time" id="exTime" class="ac-input text-center font-mono time-input-fix"></div></div><input type="text" id="exName" placeholder="品項名稱 (選填)" class="ac-input input-gray-border text-base"><textarea id="exNote" class="ac-input input-gray-border" rows="2" placeholder="備註..."></textarea><button type="button" onclick="window.submitExpense()" id="btnSubmit" class="ac-btn w-full btn-primary py-3.5 text-lg rounded-full bg-sage-dark text-white shadow-md hover:opacity-90 active:scale-95 transition border-2 border-sage-dark">${state.editingId ? '更新紀錄' : '確認送出'}</button></div></div><div class="text-center mt-6"><button type="button" onclick="window.openDepositModal()" class="text-sm font-bold text-ac-brown underline hover:text-sage-dark">💰 公費入金</button></div>`;
+            </select></div><div id="unevenBox" class="hidden grid grid-cols-2 gap-3 bg-sage-pale p-3 rounded-3xl border-2 border-dashed border-[#D4CEBD]"><div><label class="text-xs font-bold text-text-sub mb-1 pl-1">🦁 Andy</label><input type="number" id="spAndy" class="w-full bg-[#FFFDF7] rounded-full p-2 text-sm text-center border-2 border-[#D4CEBD] font-bold outline-none focus:border-ac-blue" oninput="window.autoCalcSplit('andy')"></div><div><label class="text-xs font-bold text-text-sub mb-1 pl-1">🐱 Lynn</label><input type="number" id="spLynn" class="w-full bg-[#FFFDF7] rounded-full p-2 text-sm text-center border-2 border-[#D4CEBD] font-bold outline-none focus:border-func-red" oninput="window.autoCalcSplit('lynn')"></div></div>`;
+            let h3 = `<div class="grid grid-cols-12 gap-3"><div class="select-wrapper col-span-7"><select id="exCat" class="ac-select"><option value="餐飲" selected>餐飲</option>${staticData.categories.filter(c=>c!=='餐飲').map(c=>`<option>${c}</option>`).join('')}</select></div><div class="col-span-5 relative"><input type="time" id="exTime" class="ac-input text-center font-mono time-input-fix"></div></div><input type="text" id="exName" placeholder="品項名稱 (選填)" class="ac-input input-gray-border text-base"><textarea id="exNote" class="ac-input input-gray-border" rows="2" placeholder="備註..."></textarea><button type="button" onclick="window.submitExpense()" id="btnSubmit" class="ac-btn w-full btn-primary py-3.5 text-lg rounded-full shadow-md">${state.editingId ? '更新紀錄' : '確認送出'}</button></div></div><div class="text-center mt-6"><button type="button" onclick="window.openDepositModal()" class="text-sm font-bold text-ac-brown underline hover:text-sage-dark">💰 公費入金</button></div>`;
             c.innerHTML = h1 + h2 + h3;
             
             if(state.editingId) {
@@ -1439,15 +1769,15 @@
             depositList.sort((a,b) => (b.date || '').localeCompare(a.date || ''));
 
             let html = `
-                <div class="fade-in pb-24"><div class="ac-card p-5 mb-4 bg-white"><div class="flex justify-between items-center mb-3 pb-3 border-b-2 border-[#D8D4E1]"><div><div class="text-xs text-text-sub font-bold">💰 公費餘額</div><div class="text-xl font-black text-sage-dark">¥${formatMoney(publicFundTotal)} <span class="text-xs text-gray-400 font-medium">≈NT$${formatMoney(Math.round(publicFundTotal*config.currencyRate))}</span></div></div></div><div class="mb-4 pb-3 border-b-2 border-[#D8D4E1] text-center bg-sage-pale rounded-2xl p-3 shadow-inner"><div class="text-xs text-text-sub font-bold mb-1">🤝 結算</div>${settlementAmount > 0 ? `<div class="text-sm font-bold text-text-main">${settlementText}</div><div class="text-lg font-black ${settlementColor}">¥${formatMoney(settlementAmount)} <span class="text-xs text-gray-400 font-medium">≈NT$${formatMoney(settlementTwd)}</span></div>` : `<div class="text-sm font-bold text-sage-dark mt-1">目前雙方無欠款 ✨</div>`}</div><div class="grid grid-cols-2 gap-4 text-center"><div onclick="window.openPersonalDetails('andy')" class="border-r-2 border-[#D8D4E1] cursor-pointer hover:bg-sage-pale/50 active:scale-95 transition-all p-2 rounded-2xl"><div class="text-lg mb-1">🦁</div><div class="text-[10px] text-text-sub font-bold flex items-center justify-center gap-1">個人旅遊對帳單 <i class="fa-solid fa-file-invoice text-[9px] text-sage-dark"></i></div><div class="text-sm font-black text-text-main">¥${formatMoney(andyActualCost)} <span class="text-[10px] text-gray-400 block sm:inline">≈NT$${formatMoney(Math.round(andyActualCost*config.currencyRate))}</span></div></div><div onclick="window.openPersonalDetails('lynn')" class="cursor-pointer hover:bg-sage-pale/50 active:scale-95 transition-all p-2 rounded-2xl"><div class="text-lg mb-1">🐱</div><div class="text-[10px] text-text-sub font-bold flex items-center justify-center gap-1">個人旅遊對帳單 <i class="fa-solid fa-file-invoice text-[9px] text-sage-dark"></i></div><div class="text-sm font-black text-text-main">¥${formatMoney(lynnActualCost)} <span class="text-[10px] text-gray-400 block sm:inline">≈NT$${formatMoney(Math.round(lynnActualCost*config.currencyRate))}</span></div></div></div></div><div class="space-y-3"><div class="flex justify-between items-end px-2 mb-2"><h4 class="text-xs font-bold text-text-sub">${displayTitle}</h4><span class="text-xs font-black text-ac-brown bg-sage-light px-2 py-1 rounded-lg">小計: ¥${formatMoney(dailyTotal)} <span class="text-[10px] text-gray-500">≈NT$${formatMoney(dailyTotalTwd)}</span></span></div>${list.length === 0 ? '<div class="text-center text-text-sub py-6 text-sm font-bold border-2 border-dashed border-[#D8D4E1] rounded-3xl">🪻 尚無消費紀錄</div>' : ''}${list.map(e => { 
+                <div class="fade-in pb-24"><div class="ac-card p-5 mb-4 bg-[#FFFDF7]"><div class="flex justify-between items-center mb-3 pb-3 border-b-2 border-[#D4CEBD]"><div><div class="text-xs text-text-sub font-bold">💰 公費餘額</div><div class="text-xl font-black text-sage-dark">¥${formatMoney(publicFundTotal)} <span class="text-xs text-gray-400 font-medium">≈NT$${formatMoney(Math.round(publicFundTotal*config.currencyRate))}</span></div></div></div><div class="mb-4 pb-3 border-b-2 border-[#D4CEBD] text-center bg-sage-pale rounded-2xl p-3 shadow-inner"><div class="text-xs text-text-sub font-bold mb-1">🤝 結算</div>${settlementAmount > 0 ? `<div class="text-sm font-bold text-text-main">${settlementText}</div><div class="text-lg font-black ${settlementColor}">¥${formatMoney(settlementAmount)} <span class="text-xs text-gray-400 font-medium">≈NT$${formatMoney(settlementTwd)}</span></div>` : `<div class="text-sm font-bold text-sage-dark mt-1">目前雙方無欠款 ✨</div>`}</div><div class="grid grid-cols-2 gap-4 text-center"><div onclick="window.openPersonalDetails('andy')" class="border-r-2 border-[#D4CEBD] cursor-pointer hover:bg-sage-pale/60 active:scale-95 transition-all p-2 rounded-2xl"><div class="text-lg mb-1">🦁</div><div class="text-[10px] text-text-sub font-bold flex items-center justify-center gap-1">個人旅遊對帳單 <i class="fa-solid fa-file-invoice text-[9px] text-sage-dark"></i></div><div class="text-sm font-black text-text-main">¥${formatMoney(andyActualCost)} <span class="text-[10px] text-gray-400 block sm:inline">≈NT$${formatMoney(Math.round(andyActualCost*config.currencyRate))}</span></div></div><div onclick="window.openPersonalDetails('lynn')" class="cursor-pointer hover:bg-sage-pale/60 active:scale-95 transition-all p-2 rounded-2xl"><div class="text-lg mb-1">🐱</div><div class="text-[10px] text-text-sub font-bold flex items-center justify-center gap-1">個人旅遊對帳單 <i class="fa-solid fa-file-invoice text-[9px] text-sage-dark"></i></div><div class="text-sm font-black text-text-main">¥${formatMoney(lynnActualCost)} <span class="text-[10px] text-gray-400 block sm:inline">≈NT$${formatMoney(Math.round(lynnActualCost*config.currencyRate))}</span></div></div></div></div><div class="space-y-3"><div class="flex justify-between items-end px-2 mb-2"><h4 class="text-xs font-bold text-text-sub">${displayTitle}</h4><span class="text-xs font-black text-ac-brown bg-sage-light px-2 py-1 rounded-lg">小計: ¥${formatMoney(dailyTotal)} <span class="text-[10px] text-gray-500">≈NT$${formatMoney(dailyTotalTwd)}</span></span></div>${list.length === 0 ? '<div class="text-center text-text-sub py-6 text-sm font-bold border-2 border-dashed border-[#D4CEBD] rounded-3xl">🌿 尚無消費紀錄</div>' : ''}${list.map(e => { 
                              const payer = e.payer || ''; const method = e.method || ''; const twdVal = e.currency === 'JPY' ? Math.round(e.amount * config.currencyRate) : null; 
-                             let displayLabel = ''; let labelColor = 'bg-gray-100 text-[#433E4A]'; 
+                             let displayLabel = ''; let labelColor = 'bg-gray-100 text-[#3B362E]'; 
                              
                              if (payer === '公費支付') { displayLabel = '[公費支付]'; labelColor = 'bg-sage-pale text-sage-dark'; } 
                              else { displayLabel = `[${payer}支付] ${method}`; labelColor = payer.includes('Andy') ? 'bg-blue-50 text-blue-600 border border-blue-100' : 'bg-red-50 text-red-600 border border-red-100'; } 
                              
-                             return `<div class="ac-card p-3 flex justify-between items-center group relative overflow-hidden"><div class="absolute left-0 top-0 bottom-0 w-2 ${payer.includes('Andy')?'bg-ac-blue':payer.includes('Lynn')?'bg-func-red':'bg-gray-300'}"></div><div class="pl-3"><div class="flex items-center gap-2 mb-0.5"><span class="text-[10px] text-text-sub font-mono bg-gray-100 px-1.5 rounded">${e.date}</span><span class="text-[10px] text-text-sub font-mono">${e.time || '--:--'}</span></div><div class="font-bold text-text-main text-base mb-1 flex items-center gap-1">${e.name || e.cat}</div><div class="flex flex-wrap gap-1 text-[10px] font-bold"><span class="${labelColor} px-2 py-0.5 rounded-md">${displayLabel}</span>${e.note?`<span class="bg-gray-100 text-gray-500 px-2 py-0.5 rounded-md">${e.note}</span>`:''}</div></div><div class="text-right"><div class="font-mono font-black text-func-red text-lg">${e.currency} ${formatMoney(Math.round(e.amount))}</div>${twdVal ? `<div class="text-[10px] text-gray-400 font-bold">≈NT$${formatMoney(twdVal)}</div>` : ''}<div class="flex gap-2 justify-end mt-2 items-center"><button type="button" onclick="window.editExpense('${e.id}')" class="text-sage-dark hover:scale-110 mr-1"><i class="fa-solid fa-pen"></i></button><button type="button" onclick="window.deleteExpense('${e.id}')" class="text-func-red hover:scale-110 mr-2"><i class="fa-solid fa-trash-can"></i></button></div></div></div>`; 
-                         }).join('')}</div><div class="mt-10 mb-8 px-2"><h4 class="text-sm font-black text-sage-dark mb-4 flex items-center gap-2 border-b-2 border-dashed border-[#D8D4E1] pb-2 w-fit pr-4"><i class="fa-solid fa-piggy-bank"></i> 公費儲值紀錄</h4><div class="space-y-3">${depositList.length > 0 ? depositList.map(e => `<div class="bg-func-yellow/10 border-2 border-func-yellow/20 rounded-2xl p-3 flex justify-between items-center relative overflow-hidden"><div class="absolute right-0 top-0 text-6xl text-func-yellow/10 -mr-2 -mt-2"><i class="fa-solid fa-coins"></i></div><div class="relative z-10"><div><span class="text-[10px] font-mono text-func-yellow bg-white/80 px-2 py-0.5 rounded-md">${e.date}</span></div><div class="font-bold text-text-main text-sm mt-1">公費入金</div><div class="text-[10px] text-text-sub mt-0.5 opacity-70">${e.payer}</div></div><div class="text-right relative z-10"><div class="font-black text-func-yellow text-lg">¥${formatMoney(Math.round(e.amount))}</div><button type="button" onclick="window.deleteExpense('${e.id}')" class="text-func-red text-xs mt-1 hover:underline opacity-60 hover:opacity-100">刪除</button></div></div>`).join('') : '<div class="text-center text-gray-400 text-xs py-4 border-2 border-dashed border-[#D8D4E1] rounded-2xl">無儲值紀錄</div>'}</div></div></div>`;
+                             return `<div class="ac-card p-3 flex justify-between items-center group relative overflow-hidden"><div class="absolute left-0 top-0 bottom-0 w-2 ${payer.includes('Andy')?'bg-ac-blue':payer.includes('Lynn')?'bg-func-red':'bg-sage-main'}"></div><div class="pl-3"><div class="flex items-center gap-2 mb-0.5"><span class="text-[10px] text-text-sub font-mono bg-sage-pale px-1.5 rounded">${e.date}</span><span class="text-[10px] text-text-sub font-mono">${e.time || '--:--'}</span></div><div class="font-bold text-text-main text-base mb-1 flex items-center gap-1">${e.name || e.cat}</div><div class="flex flex-wrap gap-1 text-[10px] font-bold"><span class="${labelColor} px-2 py-0.5 rounded-md">${displayLabel}</span>${e.note?`<span class="bg-gray-100 text-gray-500 px-2 py-0.5 rounded-md">${e.note}</span>`:''}</div></div><div class="text-right"><div class="font-mono font-black text-func-red text-lg">${e.currency} ${formatMoney(Math.round(e.amount))}</div>${twdVal ? `<div class="text-[10px] text-gray-400 font-bold">≈NT$${formatMoney(twdVal)}</div>` : ''}<div class="flex gap-2 justify-end mt-2 items-center"><button type="button" onclick="window.editExpense('${e.id}')" class="text-sage-dark hover:scale-110 mr-1"><i class="fa-solid fa-pen"></i></button><button type="button" onclick="window.deleteExpense('${e.id}')" class="text-func-red hover:scale-110 mr-2"><i class="fa-solid fa-trash-can"></i></button></div></div></div>`; 
+                         }).join('')}</div><div class="mt-10 mb-8 px-2"><h4 class="text-sm font-black text-sage-dark mb-4 flex items-center gap-2 border-b-2 border-dashed border-[#D4CEBD] pb-2 w-fit pr-4"><i class="fa-solid fa-piggy-bank"></i> 公費儲值紀錄</h4><div class="space-y-3">${depositList.length > 0 ? depositList.map(e => `<div class="bg-func-yellow/15 border-2 border-func-yellow/30 rounded-2xl p-3 flex justify-between items-center relative overflow-hidden"><div class="absolute right-0 top-0 text-6xl text-func-yellow/15 -mr-2 -mt-2"><i class="fa-solid fa-coins"></i></div><div class="relative z-10"><div><span class="text-[10px] font-mono text-ac-brown bg-[#FFFDF7] px-2 py-0.5 rounded-md">${e.date}</span></div><div class="font-bold text-text-main text-sm mt-1">公費入金</div><div class="text-[10px] text-text-sub mt-0.5 opacity-80">${e.payer}</div></div><div class="text-right relative z-10"><div class="font-black text-ac-brown text-lg">¥${formatMoney(Math.round(e.amount))}</div><button type="button" onclick="window.deleteExpense('${e.id}')" class="text-func-red text-xs mt-1 hover:underline opacity-70 hover:opacity-100">刪除</button></div></div>`).join('') : '<div class="text-center text-text-sub text-xs py-4 border-2 border-dashed border-[#D4CEBD] rounded-2xl">無儲值紀錄</div>'}</div></div></div>`;
             c.innerHTML = html;
         }
 
@@ -1495,8 +1825,12 @@
             else if (balance < 0) { balanceText = `${userEmoji} 應補繳 ¥${formatMoney(Math.abs(balance))}`; balanceColor = 'text-func-red'; } 
             else { balanceText = '帳目已結清'; balanceColor = 'text-sage-dark'; }
 
+            const dateFilterOptions = state.itinerary.map(d => 
+                `<option value="${d.date}" ${state.personalDetailDateFilter===d.date?'selected':''}>${d.date} (${d.day})</option>`
+            ).join('');
+
             let html = `
-                <div class="fade-in pb-24"><button type="button" onclick="window.closePersonalDetails()" class="mb-4 flex items-center gap-2 text-sm font-bold text-sage-dark bg-white px-4 py-2 rounded-full border border-[#D8D4E1] shadow-sm hover:bg-sage-pale transition active:scale-95"><i class="fa-solid fa-arrow-left"></i> 返回公費明細</button><div class="ac-card p-5 mb-4 bg-white border-2 border-sage-dark"><h3 class="text-lg font-black text-sage-dark mb-4 flex items-center justify-center gap-2 pb-3 border-b-2 border-dashed border-[#D8D4E1]"><i class="fa-solid fa-file-invoice"></i> ${userEmoji} ${userName} 的旅遊花費帳冊</h3><div class="space-y-4"><div class="flex justify-between items-center bg-gray-50 px-3 py-2 rounded-xl"><span class="text-sm font-bold text-text-sub">我的實際花費 (應付)</span><span class="font-black text-lg text-text-main">¥${formatMoney(myActualCost)}</span></div><div class="flex justify-between items-center bg-gray-50 px-3 py-2 rounded-xl"><span class="text-sm font-bold text-text-sub">我已付的金額 (已付)</span><span class="font-black text-lg text-sage-dark">¥${formatMoney(myPaid)}</span></div><div class="mt-2 pt-3 border-t-2 border-[#D8D4E1] text-center"><div class="text-xs text-text-sub font-bold mb-1">目前結算</div><div class="text-xl font-black ${balanceColor}">${balanceText}</div></div></div></div><div class="ac-card p-5 mb-4 bg-white"><h4 class="text-base font-black text-text-main mb-3">💰 實際花費分析 (共 ¥${formatMoney(Object.values(catTotals).reduce((a,b)=>a+b,0))})</h4><div class="grid grid-cols-2 gap-2 mb-4"><div class="select-wrapper"><select id="personalDateFilter" class="ac-select text-center text-xs font-bold" onchange="window.filterPersonalDetails('date', this.value)"><option value="All" ${state.personalDetailDateFilter==='All'?'selected':''}>📅 所有日期</option><option value="06/24" ${state.personalDetailDateFilter==='06/24'?'selected':''}>06/24 (Day 1)</option><option value="06/25" ${state.personalDetailDateFilter==='06/25'?'selected':''}>06/25 (Day 2)</option><option value="06/26" ${state.personalDetailDateFilter==='06/26'?'selected':''}>06/26 (Day 3)</option><option value="06/27" ${state.personalDetailDateFilter==='06/27'?'selected':''}>06/27 (Day 4)</option><option value="06/28" ${state.personalDetailDateFilter==='06/28'?'selected':''}>06/28 (Day 5)</option><option value="06/29" ${state.personalDetailDateFilter==='06/29'?'selected':''}>06/29 (Day 6)</option><option value="06/30" ${state.personalDetailDateFilter==='06/30'?'selected':''}>06/30 (Day 7)</option></select></div><div class="select-wrapper"><select id="personalCatFilter" class="ac-select text-center text-xs font-bold" onchange="window.filterPersonalDetails('cat', this.value)"><option value="All" ${state.personalDetailCatFilter==='All'?'selected':''}>🏷️ 所有分類</option>${staticData.categories.map(cat => `<option value="${cat}" ${state.personalDetailCatFilter===cat?'selected':''}>${cat}</option>`).join('')}</select></div></div><div class="bg-[#FDFCFD] rounded-2xl p-3 border-2 border-dashed border-[#D8D4E1] flex justify-center items-center mb-4"><canvas id="personalPieChart" style="width: 100%; height: 160px;"></canvas></div></div><div class="space-y-3"><h4 class="text-xs font-bold text-text-sub px-2">消費項目 (${filteredList.length} 筆)</h4>${filteredList.length === 0 ? '<div class="text-center text-text-sub py-8 text-sm font-bold border-2 border-dashed border-[#D8D4E1] rounded-3xl">🪻 無符合篩選條件的明細</div>' : ''}${filteredList.map(e => { 
+                <div class="fade-in pb-24"><button type="button" onclick="window.closePersonalDetails()" class="mb-4 flex items-center gap-2 text-sm font-bold text-sage-dark bg-[#FFFDF7] px-4 py-2 rounded-full border-2 border-[#D4CEBD] shadow-sm hover:bg-sage-pale transition active:scale-95"><i class="fa-solid fa-arrow-left"></i> 返回公費明細</button><div class="ac-card p-5 mb-4 bg-[#FFFDF7] border-2 border-sage-dark"><h3 class="text-lg font-black text-sage-dark mb-4 flex items-center justify-center gap-2 pb-3 border-b-2 border-dashed border-[#D4CEBD]"><i class="fa-solid fa-file-invoice"></i> ${userEmoji} ${userName} 的旅遊花費帳冊</h3><div class="space-y-4"><div class="flex justify-between items-center bg-sage-pale px-3 py-2 rounded-xl"><span class="text-sm font-bold text-text-sub">我的實際花費 (應付)</span><span class="font-black text-lg text-text-main">¥${formatMoney(myActualCost)}</span></div><div class="flex justify-between items-center bg-sage-pale px-3 py-2 rounded-xl"><span class="text-sm font-bold text-text-sub">我已付的金額 (已付)</span><span class="font-black text-lg text-sage-dark">¥${formatMoney(myPaid)}</span></div><div class="mt-2 pt-3 border-t-2 border-[#D4CEBD] text-center"><div class="text-xs text-text-sub font-bold mb-1">目前結算</div><div class="text-xl font-black ${balanceColor}">${balanceText}</div></div></div></div><div class="ac-card p-5 mb-4 bg-[#FFFDF7]"><h4 class="text-base font-black text-text-main mb-3">💰 實際花費分析 (共 ¥${formatMoney(Object.values(catTotals).reduce((a,b)=>a+b,0))})</h4><div class="grid grid-cols-2 gap-2 mb-4"><div class="select-wrapper"><select id="personalDateFilter" class="ac-select text-center text-xs font-bold" onchange="window.filterPersonalDetails('date', this.value)"><option value="All" ${state.personalDetailDateFilter==='All'?'selected':''}>📅 所有日期</option>${dateFilterOptions}</select></div><div class="select-wrapper"><select id="personalCatFilter" class="ac-select text-center text-xs font-bold" onchange="window.filterPersonalDetails('cat', this.value)"><option value="All" ${state.personalDetailCatFilter==='All'?'selected':''}>🏷️ 所有分類</option>${staticData.categories.map(cat => `<option value="${cat}" ${state.personalDetailCatFilter===cat?'selected':''}>${cat}</option>`).join('')}</select></div></div><div class="bg-[#F6F4EB] rounded-2xl p-3 border-2 border-dashed border-[#D4CEBD] flex justify-center items-center mb-4"><canvas id="personalPieChart" style="width: 100%; height: 160px;"></canvas></div></div><div class="space-y-3"><h4 class="text-xs font-bold text-text-sub px-2">消費項目 (${filteredList.length} 筆)</h4>${filteredList.length === 0 ? '<div class="text-center text-text-sub py-8 text-sm font-bold border-2 border-dashed border-[#D4CEBD] rounded-3xl">🌿 無符合篩選條件的明細</div>' : ''}${filteredList.map(e => { 
                             const payer = e.payer || ''; 
                             let labelHtml = ''; 
                             if (payer === '公費支付') { labelHtml = '<span class="bg-sage-pale text-sage-dark px-2 py-0.5 rounded-md">[公費支付]</span>'; } 
@@ -1506,14 +1840,15 @@
                             if (e.split === '不平均分攤') { unevenLabel = `<span class="bg-red-50 text-func-red px-2 py-0.5 rounded-md font-mono text-[9px] border border-red-100">🦁 ¥${e.andyP} | 🐱 ¥${e.lynnP}</span>`; }
                             else if (e.split === '全額自付') { unevenLabel = `<span class="bg-yellow-50 text-yellow-700 px-2 py-0.5 rounded-md font-mono text-[9px] border border-yellow-100">全額自付</span>`; }
                             
-                            return `<div class="ac-card p-3 flex justify-between items-center group relative overflow-hidden cursor-pointer hover:bg-gray-50 transition active:scale-95" onclick="window.editExpense('${e.id}')"><div class="absolute left-0 top-0 bottom-0 w-2 bg-[#D8D4E1]"></div><div class="pl-3"><div class="flex items-center gap-2 mb-0.5"><span class="text-[10px] text-text-sub font-mono bg-gray-100 px-1.5 rounded">${e.date}</span><span class="text-[10px] text-text-sub font-mono">${e.time || '--:--'}</span></div><div class="font-bold text-text-main text-base mb-1">${e.name || e.cat}</div><div class="flex flex-wrap gap-1 text-[10px] font-bold">${labelHtml}${unevenLabel}</div></div><div class="text-right flex flex-col items-end"><span class="text-[10px] text-text-sub font-bold block mb-1">我的花費</span><div class="font-mono font-black text-text-main text-base">¥${formatMoney(e.portion)}</div><i class="fa-solid fa-pen text-[#D8D4E1] mt-1 text-[10px]"></i></div></div>`; 
+                            return `<div class="ac-card p-3 flex justify-between items-center group relative overflow-hidden cursor-pointer hover:bg-sage-pale/40 transition active:scale-95" onclick="window.editExpense('${e.id}')"><div class="absolute left-0 top-0 bottom-0 w-2 bg-sage-main"></div><div class="pl-3"><div class="flex items-center gap-2 mb-0.5"><span class="text-[10px] text-text-sub font-mono bg-sage-pale px-1.5 rounded">${e.date}</span><span class="text-[10px] text-text-sub font-mono">${e.time || '--:--'}</span></div><div class="font-bold text-text-main text-base mb-1">${e.name || e.cat}</div><div class="flex flex-wrap gap-1 text-[10px] font-bold">${labelHtml}${unevenLabel}</div></div><div class="text-right flex flex-col items-end"><span class="text-[10px] text-text-sub font-bold block mb-1">我的花費</span><div class="font-mono font-black text-text-main text-base">¥${formatMoney(e.portion)}</div><i class="fa-solid fa-pen text-[#A39E8E] mt-1 text-[10px]"></i></div></div>`; 
                         }).join('')}</div></div>`;
             c.innerHTML = html;
             setTimeout(() => { drawPieChart('personalPieChart', catTotals); }, 50);
         }
 
+        // --- 渲染必買頁面 ---
         function renderShop(c) {
-            let html = `<div class="flex justify-between items-center mb-4 fade-in"><button type="button" onclick="window.toggleHidePurchased()" class="text-xs font-bold flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 transition-all ${state.shopHidePurchased ? 'bg-sage-dark text-white border-sage-dark shadow-sm' : 'bg-white text-text-sub border-[#D8D4E1] hover:bg-sage-pale'} active:scale-95"><i class="fa-solid ${state.shopHidePurchased ? 'fa-eye-slash' : 'fa-eye'}"></i>${state.shopHidePurchased ? '已隱藏買完' : '隱藏已買完'}</button><button type="button" onclick="window.openShopFormModal('add')" class="text-sm bg-sage-dark text-white px-5 py-2 rounded-full font-bold shadow-sm transition active:scale-95"><i class="fa-solid fa-plus mr-1"></i>新增商品</button></div>`;
+            let html = `<div class="flex justify-between items-center mb-3 fade-in"><button type="button" onclick="window.toggleHidePurchased()" class="text-xs font-bold flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 transition-all ${state.shopHidePurchased ? 'bg-sage-dark text-white border-sage-dark shadow-sm' : 'bg-[#FFFDF7] text-text-sub border-[#D4CEBD] hover:bg-sage-pale'} active:scale-95"><i class="fa-solid ${state.shopHidePurchased ? 'fa-eye-slash' : 'fa-eye'}"></i>${state.shopHidePurchased ? '已隱藏買完' : '隱藏已買完'}</button><button type="button" onclick="window.openShopFormModal('add')" class="text-sm btn-primary px-5 py-2 rounded-full font-bold transition active:scale-95"><i class="fa-solid fa-plus mr-1"></i>新增商品</button></div>`;
 
             const list = state.shopProducts.filter(item => {
                 const name = getProductName(item);
@@ -1526,36 +1861,36 @@
                 return locMatch && catMatch && hideMatch;
             });
             
-            if(list.length === 0) { html += '<div class="text-center text-text-sub mt-6 py-10 border-2 border-dashed border-[#D8D4E1] rounded-3xl">尚無符合條件的商品資料</div>'; c.innerHTML = html; return; }
+            if(list.length === 0) { html += '<div class="text-center text-text-sub mt-6 py-10 border-2 border-dashed border-[#D4CEBD] rounded-3xl bg-[#FFFDF7]/60">尚無符合條件的商品資料</div>'; c.innerHTML = html; return; }
 
             html += `<div class="shop-grid fade-in">`;
             list.forEach(item => {
                 const name = getProductName(item);
                 const desc = item['Description'] || item['描述'] || '';
-                const actualPrice = item['actual price'] || item['實際價格'] || item['Actual Price'] || '';
                 const imageRaw = item['Image'] || item['image'] || item['圖片'] || '';
                 const gid = getGoogleDriveId(imageRaw);
                 const isPurchased = state.shopPurchased[name] === true;
-                const safeName = name.replace(/'/g, "\\'").replace(/"/g, '"');
+                const safeName = name.replace(/'/g, "\\'").replace(/"/g, '&quot;');
                 
-                let imgTag = `<div class="w-full h-full bg-sage-pale flex items-center justify-center text-xs text-gray-400">No Image</div>`;
-                if(gid) imgTag = `<img src="https://lh3.googleusercontent.com/d/${gid}=s400" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/200?text=No+Image'">`;
-                else if(imageRaw) imgTag = `<img src="${imageRaw}" class="w-full h-full object-cover" loading="lazy">`;
+                let imgTag = `<div class="w-full h-full bg-sage-pale flex items-center justify-center text-xs text-text-sub">No Image</div>`;
+                if(gid) imgTag = `<img src="https://lh3.googleusercontent.com/d/${gid}=s400" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/300x300/EDF2EA/4A7C59?text=No+Image'">`;
+                else if(imageRaw) imgTag = `<img src="${imageRaw}" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/300x300/EDF2EA/4A7C59?text=No+Image'">`;
 
                 html += `
-                <div class="shop-card ${isPurchased ? 'purchased' : ''}">
+                <div class="shop-card ${isPurchased ? 'purchased' : ''}" onclick="window.openShopDetailModal('${safeName}')">
                     <div class="shop-card-img-container">
                         ${imgTag}
                         <div class="badge-purchased">Purchased</div>
-                        <div class="check-circle" onclick="window.toggleShopItem(event, '${safeName}')"></div>
+                        <div class="check-circle" title="標記已購買" onclick="window.toggleShopItem(event, '${safeName}')"></div>
                     </div>
-                    <div class="shop-card-body flex-1 flex flex-col relative">
-                        <div class="flex justify-between items-start gap-2 mb-2">
-                            <h4 class="text-text-main font-[600] text-sm leading-tight whitespace-normal break-words">${escapeStr(name)}</h4>
-                            <button type="button" onclick="window.openShopFormModal('edit', '${safeName}')" class="text-sage-dark hover:scale-110 flex-shrink-0 bg-sage-pale w-6 h-6 rounded-full flex items-center justify-center transition shadow-sm"><i class="fa-solid fa-pen text-[10px]"></i></button>
+                    <div class="shop-card-body">
+                        <div class="flex justify-between items-start gap-1.5">
+                            <h4 class="text-text-main font-[700] text-sm shop-title-clamp">${name}</h4>
+                            <button type="button" title="編輯商品" onclick="event.stopPropagation(); window.openShopFormModal('edit', '${safeName}')" class="text-sage-dark hover:scale-110 flex-shrink-0 bg-sage-pale w-5 h-5 rounded-full flex items-center justify-center transition shadow-sm">
+                                <i class="fa-solid fa-pen text-[9px]"></i>
+                            </button>
                         </div>
-                        <p class="text-text-sub text-xs whitespace-normal break-words leading-relaxed mb-2">${escapeStr(desc)}</p>
-                        ${actualPrice ? `<div class="mt-auto text-xs font-bold text-func-red bg-red-50 w-fit px-2 py-0.5 rounded-md border border-red-100 shadow-sm">💰 ¥${escapeStr(actualPrice)}</div>` : ''}
+                        <p class="text-text-sub text-xs shop-desc-clamp">${desc || '點擊查看完整商品資訊'}</p>
                     </div>
                 </div>`;
             });
@@ -1571,11 +1906,11 @@
             for(let cat in groups) {
                 const isExpanded = state.expandedCategories.includes(cat);
                 const arrowClass = isExpanded ? 'rotate-180' : ''; const contentClass = isExpanded ? '' : 'hidden';
-                html += `<div class="bg-white rounded-[1.5rem] shadow-sm border-2 border-[#D8D4E1] overflow-hidden transition-all duration-300"><div onclick="window.toggleCategory('${escapeStr(cat)}')" class="flex justify-between items-center p-4 cursor-pointer hover:bg-white transition select-none"><h3 class="font-black text-lg text-sage-dark flex items-center gap-2"><i class="fa-solid fa-list-check text-base opacity-70"></i> ${cat} <span class="text-xs bg-sage-pale text-sage-dark px-2 py-0.5 rounded-full ml-1">${groups[cat].length}</span></h3><div class="w-8 h-8 rounded-full bg-sage-pale flex items-center justify-center text-sage-dark transition-transform duration-300 ${arrowClass}"><i class="fa-solid fa-chevron-down"></i></div></div><div class="${contentClass} px-4 pb-4 pt-0 border-t border-dashed border-[#D8D4E1]"><div class="pt-3 space-y-2">`;
+                html += `<div class="bg-[#FFFDF7] rounded-[1.5rem] shadow-paper border-2 border-[#D4CEBD] overflow-hidden transition-all duration-300"><div onclick="window.toggleCategory('${escapeStr(cat)}')" class="flex justify-between items-center p-4 cursor-pointer hover:bg-sage-pale/40 transition select-none"><h3 class="font-black text-lg text-sage-dark flex items-center gap-2"><i class="fa-solid fa-leaf text-base opacity-80"></i> ${cat} <span class="text-xs bg-sage-light text-sage-dark px-2 py-0.5 rounded-full ml-1">${groups[cat].length}</span></h3><div class="w-8 h-8 rounded-full bg-sage-pale flex items-center justify-center text-sage-dark transition-transform duration-300 ${arrowClass}"><i class="fa-solid fa-chevron-down"></i></div></div><div class="${contentClass} px-4 pb-4 pt-0 border-t-2 border-dashed border-[#D4CEBD]"><div class="pt-3 space-y-2">`;
                 groups[cat].forEach(itemText => { const checked = state.checkedItems[itemText] ? 'checked' : ''; html += `<label class="cb-container"><input type="checkbox" ${checked} onchange="window.toggleCheck('${escapeStr(itemText)}')"><span class="checkmark"></span><span class="item-text font-bold text-sm text-text-main">${itemText}</span></label>`; });
                 html += `</div></div></div>`;
             }
-            if(Object.keys(groups).length === 0) html += `<div class="text-center text-gray-400 mt-10 py-10 border-2 border-dashed border-[#D8D4E1] rounded-3xl">載入清單中...</div>`;
+            if(Object.keys(groups).length === 0) html += `<div class="text-center text-text-sub mt-10 py-10 border-2 border-dashed border-[#D4CEBD] rounded-3xl bg-[#FFFDF7]/60">載入清單中...</div>`;
             html += `</div>`;
             c.innerHTML = html;
         }
@@ -1589,13 +1924,25 @@
                 if(walletTabs) walletTabs.classList.add('hidden');
                 if(shopTabs) shopTabs.classList.add('hidden');
                 app.innerHTML = '';
+
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    const target = btn.dataset.target;
+                    if(target === state.activeTab) { btn.classList.add('active'); btn.classList.remove('text-nav-inactive'); } 
+                    else { btn.classList.remove('active'); btn.classList.add('text-nav-inactive'); }
+                });
                 
                 if(state.activeTab === 'wallet' && state.walletMode === 'details' && state.personalDetailUser !== null) { app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-24"; renderPersonalDetails(app); return; }
 
-                app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-48";
+                app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-40";
 
                 if(state.activeTab === 'plan') {
-                    if(dayTabs) { dayTabs.innerHTML = state.itinerary.map((d, i) => `<div onclick="window.switchDay(${i})" class="day-pill ${i === state.activeDay ? 'active' : ''}">${d.day}</div>`).join(''); dayTabs.classList.remove('hidden'); dayTabs.classList.add('day-tabs-container'); }
+                    if(dayTabs) { 
+                        const dayBtns = state.itinerary.map((d, i) => `<div onclick="window.switchDay(${i})" class="day-pill ${i === state.activeDay ? 'active' : ''}">${d.day}</div>`).join('');
+                        const addBtn = `<div onclick="window.openAddDayModal()" class="day-pill-add"><i class="fa-solid fa-plus mr-1"></i>天數</div>`;
+                        dayTabs.innerHTML = dayBtns + addBtn; 
+                        dayTabs.classList.remove('hidden'); 
+                        dayTabs.classList.add('day-tabs-container'); 
+                    }
                     renderPlan(app);
                 } 
                 else if(state.activeTab === 'wallet') {
@@ -1603,7 +1950,7 @@
                     const sw = document.getElementById('walletToggle');
                     if(state.walletMode === 'record') { 
                         if(sw) { sw.classList.add('mode-record'); sw.classList.remove('mode-details'); }
-                        app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-52";
+                        app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-44";
                         renderWalletRecord(app); 
                     } else { 
                         if(dayTabs) {
@@ -1612,7 +1959,7 @@
                             dayTabs.innerHTML = tabsHtml; dayTabs.classList.remove('hidden'); dayTabs.classList.add('day-tabs-container');
                         }
                         if(sw) { sw.classList.remove('mode-record'); sw.classList.add('mode-details'); }
-                        app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-52";
+                        app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-48";
                         renderWalletDetails(app); 
                     }
                 }
@@ -1620,22 +1967,25 @@
                 else if(state.activeTab === 'shop') {
                     if(shopTabs) shopTabs.classList.remove('hidden');
                     setupShopTabs();
-                    app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-[11rem]";
+                    app.className = "safe-top-padding px-4 max-w-md mx-auto relative z-10 pt-44";
                     renderShop(app);
                 }
             } catch(e) { console.error("Render error:", e); const app = document.getElementById('app'); if(app) app.innerHTML = `<div class="text-red-500 p-4">渲染錯誤: ${e.message}</div>`; }
         }
 
+        window.openAddDayModal = openAddDayModal; window.confirmAddDay = confirmAddDay;
         window.toggleWalletMode = toggleWalletMode; window.toggleCurrency = toggleCurrency; window.toggleUneven = toggleUneven; window.autoCalcSplit = autoCalcSplit;
         window.submitExpense = submitExpense; window.openDepositModal = openDepositModal; window.setDepositSource = setDepositSource; window.submitDeposit = submitDeposit; window.deleteExpense = deleteExpense; window.editExpense = editExpense; window.cancelEdit = cancelEdit; window.openCalc = openCalc; window.closeCalc = closeCalc; window.calcAppend = calcAppend; window.calcClear = calcClear; window.calcBackspace = calcBackspace; window.calcConfirm = calcConfirm; window.toggleEvent = toggleEvent; window.startEdit = startEdit; window.updateVal = updateVal; window.saveAndClose = saveAndClose; window.addEvent = addEvent; window.askDelete = askDelete; window.confirmDelete = confirmDelete; window.toggleCheck = toggleCheck; window.toggleCategory = toggleCategory;
         
         window.filterShopLocation = filterShopLocation; window.filterShopCategory = filterShopCategory; window.toggleShopItem = toggleShopItem; window.toggleHidePurchased = toggleHidePurchased;
+        window.openShopDetailModal = openShopDetailModal; window.closeShopDetailModal = closeShopDetailModal; window.toggleShopFromDetail = toggleShopFromDetail;
         window.openShopFormModal = openShopFormModal; window.closeShopFormModal = closeShopFormModal; window.handleShopAddChange = handleShopAddChange; window.submitShopItem = submitShopItem; window.handleImageUpload = handleImageUpload; window.askDeleteShop = askDeleteShop;
 
         window.openPersonalDetails = openPersonalDetails; window.closePersonalDetails = closePersonalDetails; window.filterPersonalDetails = filterPersonalDetails;
         
         window.switchDay = switchDay; window.router = router; window.loadAllData = loadAllData; window.render = render;
 
+        // 啟動初始渲染並載入雲端資料
         try { window.render(); } catch(e) { console.error("Initial setup failed", e); }
         loadAllData();
     </script>
